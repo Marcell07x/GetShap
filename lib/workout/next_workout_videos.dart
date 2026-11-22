@@ -1,4 +1,4 @@
-import 'package:flutter/foundation.dart' show debugPrint;
+import 'package:flutter/foundation.dart' show debugPrint, kIsWeb;
 
 import 'package:getshap/core/level.dart';
 import 'package:getshap/core/workout_signal.dart';
@@ -53,6 +53,7 @@ Future<Set<String>> nextWorkoutVideos() async {
 /// chosen. Nothing waits for it, and a video it could not get is asked for
 /// again by the workout screen.
 Future<void> downloadNextWorkoutVideos() async {
+    if (kIsWeb) return;
     try {
         for (final String video in await nextWorkoutVideos()) {
             await ExerciseVideos.get(video);

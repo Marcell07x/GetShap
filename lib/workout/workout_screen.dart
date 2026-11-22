@@ -1,6 +1,7 @@
 import 'dart:io' show File;
 import 'dart:math' show max;
 
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart' show SliverConstraints;
 import 'package:flutter/services.dart';
@@ -76,7 +77,7 @@ class _WorkoutScreenState extends State<WorkoutScreen> {
     VideoPlayerController? _controller;
     double _videoAspectRatio = 16 / 9;
 
-    /// The video is not on the device and could not be downloaded.
+    /// The video could not be downloaded or started.
     bool _videoMissing = false;
 
     /// Counts the videos asked for, so that one arriving after the screen has
@@ -112,32 +113,41 @@ class _WorkoutScreenState extends State<WorkoutScreen> {
     /// downloaded, a message with a retry button takes its place.
     Future<void> _initializeVideo() async {
         final int request = ++_videoRequest;
-        final File? file = await ExerciseVideos.get(widget.videoPath);
-        // Another exercise came, or the screen was left, while it downloaded.
-        if (!mounted || request != _videoRequest) return;
-        if (file == null) {
+        final VideoPlayerController controller;
+        if (kIsWeb) {
+            // A browser cannot keep the file: it plays the video from the server.
+            controller = VideoPlayerController.networkUrl(ExerciseVideos.url(widget.videoPath));
+        } else {
+            final File? file = await ExerciseVideos.get(widget.videoPath);
+            // Another exercise came, or the screen was left, while it downloaded.
+            if (!mounted || request != _videoRequest) return;
+            if (file == null) {
+                setState(() => _videoMissing = true);
+                return;
+            }
+            controller = VideoPlayerController.file(file);
+        }
+        _controller = controller;
+
+        try {
+            await controller.initialize();
+        } catch (e) {
+            if (!mounted || controller != _controller) return;
             setState(() => _videoMissing = true);
             return;
         }
-
-        // Capture the controller locally so the initialize callback always acts
-        // on this exact instance, never on one that was later replaced/disposed.
-        final controller = VideoPlayerController.file(file);
-        _controller = controller;
-
-        controller.initialize().then((_) {
-            if (!mounted || controller != _controller) return;
-            setState(() {
-                _videoAspectRatio = controller.value.aspectRatio;
-            });
-            controller.setLooping(true);
-            controller.setVolume(0.0);
-            controller.play();
+        if (!mounted || controller != _controller) return;
+        setState(() {
+            _videoAspectRatio = controller.value.aspectRatio;
         });
+        controller.setLooping(true);
+        controller.setVolume(0.0);
+        controller.play();
     }
 
     /// Asks for the video again, from the message shown in its place.
     void _retryVideo() {
+        _disposeController();
         setState(() => _videoMissing = false);
         _initializeVideo();
     }

@@ -18,6 +18,8 @@ class ExerciseVideos {
 
     static final Map<String, Future<File?>> _downloads = <String, Future<File?>>{};
 
+    static Uri url(String name) => Uri.parse('$_server/$name');
+
     /// Null when the video is not on the device and cannot be downloaded now.
     static Future<File?> get(String name) async {
         try {
@@ -27,7 +29,7 @@ class ExerciseVideos {
 
             Future<File?>? download = _downloads[name];
             if (download == null) {
-                download = fetch(Uri.parse('$_server/$name'), file).whenComplete(() {
+                download = fetch(url(name), file).whenComplete(() {
                     // Not `=>`: whenComplete would wait for the removed
                     // download, which is this very one.
                     _downloads.remove(name);
