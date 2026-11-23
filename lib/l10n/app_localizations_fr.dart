@@ -419,10 +419,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get waistBwPullDesc => '';
 
   @override
-  String get negPullUpDesc => '';
+  String get negPullUpDesc =>
+      'Utilise une barre assez basse pour pouvoir commencer en position haute de la traction :\n• Place les mains un peu plus écartées que la largeur des épaules, les paumes vers l\'avant.\n• Essaie de tenir la barre avec les jointures vers le haut, pour la tenir aussi avec les paumes, pas seulement avec les doigts.\n\nCommence les épaules abaissées. Prends 3 secondes (pas moins) pour descendre à un rythme régulier aussi bas que possible.';
 
   @override
-  String get pullUpDesc => '';
+  String get pullUpDesc =>
+      '• Suspends-toi à la barre, les mains un peu plus écartées que la largeur des épaules, les paumes vers l\'avant.\n• Essaie de tenir la barre avec les jointures vers le haut, pour la tenir aussi avec les paumes, pas seulement avec les doigts.\n• Garde les jambes serrées.\n• Abaisse les épaules pendant que tu montes.\n• Hisse-toi jusqu\'à ce que ton menton passe au-dessus de la barre.\n• Redescends de façon contrôlée.';
 
   @override
   String get monkeyBarRowsDesc => '';

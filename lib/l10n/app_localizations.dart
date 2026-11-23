@@ -865,13 +865,13 @@ abstract class AppLocalizations {
   /// No description provided for @negPullUpDesc.
   ///
   /// In en, this message translates to:
-  /// **''**
+  /// **'Use a bar low enough that you can start from the top position of a pull-up:\n• Your hands should be slightly wider than shoulder-width apart, your palms facing forward.\n• Aim to hold the bar with your knuckles facing up, so you hold it with your palms too, not only with your fingers.\n\nStart with your shoulders pressed down. Take 3 seconds (not less) to lower yourself at a steady pace, as low as you can.'**
   String get negPullUpDesc;
 
   /// No description provided for @pullUpDesc.
   ///
   /// In en, this message translates to:
-  /// **''**
+  /// **'• Hang with your hands slightly wider than shoulder-width apart, your palms facing forward.\n• Aim to hold the bar with your knuckles facing up, so you hold it with your palms too, not only with your fingers.\n• Keep your legs together.\n• Bring your shoulders down as you go up.\n• Pull yourself up until your chin is above the bar.\n• Lower yourself in a controlled manner.'**
   String get pullUpDesc;
 
   /// No description provided for @monkeyBarRowsDesc.

@@ -410,10 +410,12 @@ class AppLocalizationsHu extends AppLocalizations {
   String get waistBwPullDesc => '';
 
   @override
-  String get negPullUpDesc => '';
+  String get negPullUpDesc =>
+      'Olyan alacsony rudat használj, hogy a húzódzkodás felső helyzetéből tudj indulni:\n• A kezeid vállszélességnél kicsivel szélesebben legyenek, a tenyered nézzen előre.\n• Próbáld úgy fogni a rudat, hogy a bütykeid felfelé nézzenek, így ne csak az ujjaiddal tartsd, hanem a tenyereddel is.\n\nLeszorított vállal indulj. 3mp alatt (ne gyorsabban) engedd le magad egyenletes tempóban olyan mélyre, amennyire csak tudod.';
 
   @override
-  String get pullUpDesc => '';
+  String get pullUpDesc =>
+      '• Lógj a rúdon, a kezeid vállszélességnél kicsivel szélesebben legyenek, a tenyered nézzen előre.\n• Próbáld úgy fogni a rudat, hogy a bütykeid felfelé nézzenek, így ne csak az ujjaiddal tartsd, hanem a tenyereddel is.\n• Tartsd együtt a lábaid.\n• Felfelé menet szorítsd le a vállad.\n• Húzd fel magad, amíg az állad a rúd fölé nem ér.\n• Kontrollált tempóban ereszkedj le.';
 
   @override
   String get monkeyBarRowsDesc => '';

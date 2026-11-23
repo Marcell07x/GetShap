@@ -419,10 +419,12 @@ class AppLocalizationsDe extends AppLocalizations {
   String get waistBwPullDesc => '';
 
   @override
-  String get negPullUpDesc => '';
+  String get negPullUpDesc =>
+      'Nimm eine Stange, die so niedrig ist, dass du in der oberen Position eines Klimmzugs starten kannst:\n• Greif etwas breiter als schulterbreit, die Handflächen zeigen nach vorne.\n• Versuch, die Stange so zu greifen, dass deine Fingerknöchel nach oben zeigen – so hältst du sie auch mit den Handflächen, nicht nur mit den Fingern.\n\nStarte mit nach unten gedrückten Schultern. Lass dir 3 Sekunden (nicht weniger) Zeit, um dich in gleichmäßigem Tempo so tief abzusenken, wie du kannst.';
 
   @override
-  String get pullUpDesc => '';
+  String get pullUpDesc =>
+      '• Häng dich an die Stange, die Hände etwas breiter als schulterbreit, die Handflächen zeigen nach vorne.\n• Versuch, die Stange so zu greifen, dass deine Fingerknöchel nach oben zeigen – so hältst du sie auch mit den Handflächen, nicht nur mit den Fingern.\n• Halte die Beine zusammen.\n• Zieh die Schultern nach unten, während du nach oben gehst.\n• Zieh dich hoch, bis dein Kinn über der Stange ist.\n• Senk dich kontrolliert wieder ab.';
 
   @override
   String get monkeyBarRowsDesc => '';

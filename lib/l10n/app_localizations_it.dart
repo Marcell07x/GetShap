@@ -417,10 +417,12 @@ class AppLocalizationsIt extends AppLocalizations {
   String get waistBwPullDesc => '';
 
   @override
-  String get negPullUpDesc => '';
+  String get negPullUpDesc =>
+      'Usa una sbarra abbastanza bassa da poter partire dalla posizione alta della trazione:\n• Metti le mani un po\' più larghe delle spalle, i palmi rivolti in avanti.\n• Cerca di afferrare la sbarra con le nocche rivolte verso l\'alto, così da tenerla anche con i palmi, non solo con le dita.\n\nParti con le spalle abbassate. Prenditi 3 secondi (non meno) per scendere a ritmo costante più in basso che puoi.';
 
   @override
-  String get pullUpDesc => '';
+  String get pullUpDesc =>
+      '• Appenditi alla sbarra con le mani un po\' più larghe delle spalle, i palmi rivolti in avanti.\n• Cerca di afferrare la sbarra con le nocche rivolte verso l\'alto, così da tenerla anche con i palmi, non solo con le dita.\n• Tieni le gambe unite.\n• Abbassa le spalle mentre sali.\n• Tirati su finché il mento non supera la sbarra.\n• Scendi in modo controllato.';
 
   @override
   String get monkeyBarRowsDesc => '';

@@ -416,10 +416,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get waistBwPullDesc => '';
 
   @override
-  String get negPullUpDesc => '';
+  String get negPullUpDesc =>
+      'Usa una barra lo bastante baja como para empezar desde la posición alta de la dominada:\n• Coloca las manos un poco más separadas que el ancho de los hombros, con las palmas hacia adelante.\n• Intenta agarrar la barra con los nudillos hacia arriba, para sujetarla también con las palmas, no solo con los dedos.\n\nEmpieza con los hombros bien bajos. Tómate 3 segundos (no menos) para bajar a un ritmo constante todo lo que puedas.';
 
   @override
-  String get pullUpDesc => '';
+  String get pullUpDesc =>
+      '• Cuélgate de la barra con las manos un poco más separadas que el ancho de los hombros y las palmas hacia adelante.\n• Intenta agarrar la barra con los nudillos hacia arriba, para sujetarla también con las palmas, no solo con los dedos.\n• Mantén las piernas juntas.\n• Baja los hombros mientras subes.\n• Elévate hasta que la barbilla quede por encima de la barra.\n• Baja de forma controlada.';
 
   @override
   String get monkeyBarRowsDesc => '';

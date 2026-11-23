@@ -418,10 +418,12 @@ class AppLocalizationsPt extends AppLocalizations {
   String get waistBwPullDesc => '';
 
   @override
-  String get negPullUpDesc => '';
+  String get negPullUpDesc =>
+      'Use uma barra baixa o suficiente para começar na posição de cima da barra fixa:\n• Coloque as mãos um pouco mais afastadas que a largura dos ombros, palmas voltadas para a frente.\n• Tente segurar a barra com os nós dos dedos voltados para cima, para segurá-la também com as palmas, não só com os dedos.\n\nComece com os ombros abaixados. Leve 3 segundos (não menos) para descer em ritmo constante o máximo que conseguir.';
 
   @override
-  String get pullUpDesc => '';
+  String get pullUpDesc =>
+      '• Pendure-se na barra com as mãos um pouco mais afastadas que a largura dos ombros, palmas voltadas para a frente.\n• Tente segurar a barra com os nós dos dedos voltados para cima, para segurá-la também com as palmas, não só com os dedos.\n• Mantenha as pernas juntas.\n• Abaixe os ombros enquanto sobe.\n• Puxe o corpo para cima até o queixo passar da barra.\n• Desça de forma controlada.';
 
   @override
   String get monkeyBarRowsDesc => '';

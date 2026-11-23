@@ -410,10 +410,12 @@ class AppLocalizationsTr extends AppLocalizations {
   String get waistBwPullDesc => '';
 
   @override
-  String get negPullUpDesc => '';
+  String get negPullUpDesc =>
+      'Barfiksin üst pozisyonundan başlayabileceğin kadar alçak bir bar kullan:\n• Ellerin omuz genişliğinden biraz daha geniş, avuç içlerin öne baksın.\n• Barı parmak eklemlerin yukarı bakacak şekilde tutmaya çalış; böylece barı sadece parmaklarınla değil, avuç içlerinle de tutarsın.\n\nOmuzlarını aşağı bastırarak başla. 3 saniye (daha az değil) boyunca sabit bir tempoyla olabildiğince aşağı in.';
 
   @override
-  String get pullUpDesc => '';
+  String get pullUpDesc =>
+      '• Ellerin omuz genişliğinden biraz daha geniş, avuç içlerin öne bakacak şekilde bara asıl.\n• Barı parmak eklemlerin yukarı bakacak şekilde tutmaya çalış; böylece barı sadece parmaklarınla değil, avuç içlerinle de tutarsın.\n• Bacaklarını bitişik tut.\n• Yukarı çıkarken omuzlarını aşağı indir.\n• Çenen barın üstüne çıkana kadar kendini yukarı çek.\n• Kontrollü bir şekilde aşağı in.';
 
   @override
   String get monkeyBarRowsDesc => '';
