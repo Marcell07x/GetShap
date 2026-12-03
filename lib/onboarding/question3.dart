@@ -25,7 +25,7 @@ class Question3Page extends StatelessWidget {
             onNext: (ctx, value) {
                 final v = value as int;
                 prefs?.setInt('bw_squats', v);
-                data.bw_squats = v;
+                data.bwSquats = v;
                 Navigator.push(ctx,
                     MaterialPageRoute(builder: (_) => Question4Page(data: data)));
             },

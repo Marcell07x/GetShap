@@ -19,9 +19,11 @@ class DebugButtonsLogic {
         WorkoutSignal.debugSetSignalTrue();
         await ScheduleNotifications.testNoti(context);
         updateState();
+        if (!context.mounted) return;
         int? newLevel = await ManuallySetLevel.showLevelInputDialog(context);
         if (newLevel != null) {
             await ManuallySetLevel.saveLevelToPrefs(newLevel);
+            if (!context.mounted) return;
             ManuallySetLevel.showSuccess(context, 'Level set: $newLevel');
             updateState();
         }

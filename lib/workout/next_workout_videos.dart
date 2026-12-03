@@ -22,19 +22,19 @@ Future<Set<String>> nextWorkoutVideos() async {
     // Empty below the level where the warm-up starts.
     final Warmup warmup = Warmup();
     await warmup.setWarmup();
-    exercises.addAll(warmup.warmup_parts);
+    exercises.addAll(warmup.warmupParts);
 
     if (workoutLevel.level < WorkoutSignal.phaseBLevel) {
         final WorkoutA workout = WorkoutA();
-        await workout.SetExerA();
-        exercises.addAll(workout.workout_partsA);
+        await workout.setExerA();
+        exercises.addAll(workout.workoutPartsA);
     } else {
         final WorkoutB workout = WorkoutB();
-        await workout.SetExerB();
-        exercises.addAll(workout.workout_partsB);
+        await workout.setExerB();
+        exercises.addAll(workout.workoutPartsB);
         // While the pull test is on, it puts its own exercises on the pull
         // slots.
-        final PullTest? pullTest = await PullTest.start(workout.workout_partsB);
+        final PullTest? pullTest = await PullTest.start(workout.workoutPartsB);
         if (pullTest != null) {
             exercises.addAll(pullTest.exercises);
         }

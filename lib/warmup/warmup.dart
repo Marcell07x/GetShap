@@ -12,16 +12,16 @@ class Warmup {
     WorkoutLevel workoutLevel = WorkoutLevel();
     LegSwitch legSwitch = LegSwitch();
 
-    List<Map<String, String>> warmup_parts = [];
+    List<Map<String, String>> warmupParts = [];
 
     late int _pushe;
     late int _pulle;
     late int _legse;
 
-    late var _pushex;
-    late var _legsex;
-    late var _lightpullex;
-    late var _runinplace;
+    late Map<String, String> _pushex;
+    late Map<String, String> _legsex;
+    late Map<String, String> _lightpullex;
+    late Map<String, String> _runinplace;
 
     Future<void> setWarmup() async {
         await legSwitch.getSwitch();
@@ -54,17 +54,17 @@ class Warmup {
         _lightpullex = await PullProgression.steppedUp(_levelE)
             ? exercises.pull[_pulle]!
             : exercises.warmUpExer[1]!;
-        _runinplace = exercises.warmUpExer[2];
+        _runinplace = exercises.warmUpExer[2]!;
 
         if(_levelE > 129 && _levelE < 150) {
-            warmup_parts = [{..._pushex}, {..._lightpullex}];
+            warmupParts = [{..._pushex}, {..._lightpullex}];
         } else if (_levelE >= 150 && _levelE < 270 && _legse == 1) {
-            warmup_parts = [{..._pushex}, {..._lightpullex}, {..._runinplace}];
+            warmupParts = [{..._pushex}, {..._lightpullex}, {..._runinplace}];
         } else if (_levelE >= 150) {
-            warmup_parts = [{..._pushex}, {..._lightpullex}, {..._legsex}];
+            warmupParts = [{..._pushex}, {..._lightpullex}, {..._legsex}];
         }
 
-        for (final Map<String, String> part in warmup_parts) {
+        for (final Map<String, String> part in warmupParts) {
             if (part['nameKey'] == 'runInPlace') {
                 // seconds
                 part['reps'] = '20';
@@ -73,6 +73,6 @@ class Warmup {
             }
         }
 
-        await WarmupPark.parkify(warmup_parts);
+        await WarmupPark.parkify(warmupParts);
     }
 }

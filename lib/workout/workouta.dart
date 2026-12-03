@@ -9,18 +9,18 @@ class WorkoutA {
     WorkoutLevel workoutLevel = WorkoutLevel();
     LegSwitch legSwitch = LegSwitch();
 
-    List<Map<String, String>> workout_partsA = [];
+    List<Map<String, String>> workoutPartsA = [];
 
     late int _pushe;
     late int _pulle;
     late int _legse;
 
-    late var _pushex;
-    late var _pushexp;
-    late var _pullex;
-    late var _legsex;
+    late Map<String, String> _pushex;
+    late Map<String, String> _pushexp;
+    late Map<String, String> _pullex;
+    late Map<String, String> _legsex;
 
-    Future<void> SetExerA() async {
+    Future<void> setExerA() async {
         await legSwitch.getSwitch();
         await workoutLevel.getLevel(); 
         _levelE = workoutLevel.level;
@@ -41,28 +41,28 @@ class WorkoutA {
         _legsex = exercises.legs[_legse + legSwitch.switchState - 1]!;
 
         if (_levelE < 30) {
-            workout_partsA = [{..._pushex}];
+            workoutPartsA = [{..._pushex}];
         } else if (_levelE < 60) {
-            workout_partsA = [{..._pushex}, {..._pushex}];
+            workoutPartsA = [{..._pushex}, {..._pushex}];
         } else if (_levelE < 85) {
-            workout_partsA = [{..._pushex}, {..._pullex}, {..._pushex}];
+            workoutPartsA = [{..._pushex}, {..._pullex}, {..._pushex}];
         } else if (_levelE < 90) {
-            workout_partsA = [{..._pushex}, {..._pullex}, {..._pushex}, {..._pullex}];
+            workoutPartsA = [{..._pushex}, {..._pullex}, {..._pushex}, {..._pullex}];
         } else if (_levelE < 95) {
             // 90+: the first push set is the one that would have gone past 15.
-            workout_partsA = [{..._pushexp}, {..._pullex}, {..._pushex}, {..._pullex}];
+            workoutPartsA = [{..._pushexp}, {..._pullex}, {..._pushex}, {..._pullex}];
         } else if (_levelE < 110) {
-            workout_partsA = [{..._pushexp}, {..._pullex}, {..._pushexp}, {..._pullex}];
+            workoutPartsA = [{..._pushexp}, {..._pullex}, {..._pushexp}, {..._pullex}];
         } else if (_levelE < 115) {
             // the third push set enters low, so it stays on the base variation.
-            workout_partsA = [{..._pushexp}, {..._pullex}, {..._pushexp}, {..._pullex}, {..._pushex}];
+            workoutPartsA = [{..._pushexp}, {..._pullex}, {..._pushexp}, {..._pullex}, {..._pushex}];
         } else if (_levelE < 125) {
-            workout_partsA = [{..._pushexp}, {..._pullex}, {..._pushexp}, {..._pullex}, {..._pushex}, {..._pullex},];
+            workoutPartsA = [{..._pushexp}, {..._pullex}, {..._pushexp}, {..._pullex}, {..._pushex}, {..._pullex},];
         } else if (_levelE < 135) {
             // 125+: the third set has caught up too.
-            workout_partsA = [{..._pushexp}, {..._pullex}, {..._pushexp}, {..._pullex}, {..._pushexp}, {..._pullex},];
+            workoutPartsA = [{..._pushexp}, {..._pullex}, {..._pushexp}, {..._pullex}, {..._pushexp}, {..._pullex},];
         } else if (_levelE < 150) {
-            workout_partsA = [{..._pushexp}, {..._pullex}, {..._legsex}, {..._pushexp},
+            workoutPartsA = [{..._pushexp}, {..._pullex}, {..._legsex}, {..._pushexp},
                              {..._pullex}, {..._legsex}, {..._pushexp}, {..._pullex}, {..._legsex}];
         }
     }

@@ -162,9 +162,9 @@ void main() {
             ...prefs,
         });
         final WorkoutB workout = WorkoutB();
-        await workout.SetExerB();
-        await WorkoutBReps().SetRepsB(workout.workout_partsB);
-        return workout.workout_partsB;
+        await workout.setExerB();
+        await WorkoutBReps().setRepsB(workout.workoutPartsB);
+        return workout.workoutPartsB;
     }
 
     group('workout B in a park', () {

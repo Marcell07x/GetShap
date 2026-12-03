@@ -24,7 +24,7 @@ class Question4Page extends StatelessWidget {
             onNext: (ctx, value) {
                 final v = value as bool;
                 prefs?.setBool('previous_exp_1', v);
-                data.previous_exp_1 = v;
+                data.previousExp1 = v;
                 Navigator.push(ctx,
                     MaterialPageRoute(builder: (_) => Question5Page(data: data)));
             },

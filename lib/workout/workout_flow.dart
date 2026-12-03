@@ -127,18 +127,18 @@ class _WorkoutFlowState extends State<WorkoutFlow> {
     void _initializeData() async {
         await workoutLevel.getLevel();
         if (workoutLevel.level < 150) {
-            await workouta.SetExerA();
-            await workoutareps.SetRepsA(workouta.workout_partsA);
+            await workouta.setExerA();
+            await workoutareps.setRepsA(workouta.workoutPartsA);
             setState(() {
-                workouts.addAll(workouta.workout_partsA);
+                workouts.addAll(workouta.workoutPartsA);
             });
         }  else {
-            await workoutB.SetExerB();
-            await workoutBReps.SetRepsB(workoutB.workout_partsB);
-            final pullTest = await PullTest.start(workoutB.workout_partsB);
+            await workoutB.setExerB();
+            await workoutBReps.setRepsB(workoutB.workoutPartsB);
+            final pullTest = await PullTest.start(workoutB.workoutPartsB);
             setState(() {
                 _pullTest = pullTest;
-                workouts.addAll(workoutB.workout_partsB);
+                workouts.addAll(workoutB.workoutPartsB);
             });
         }   
     }
@@ -213,6 +213,7 @@ class _WorkoutFlowState extends State<WorkoutFlow> {
         //throws or never returns, the workout still has to finish and
         //navigate on, otherwise _finishing stays true and the finish button
         //goes dead
+        if (!mounted) return;
         try {
             await ScheduleNotifications.laterNoti(context)
                 .timeout(const Duration(seconds: 5));

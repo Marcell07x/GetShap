@@ -374,17 +374,17 @@ class SideMenu extends StatelessWidget {
 /// app needs, and it inherits [IconTheme] so it recolours with every other icon
 /// in the list.
 class _InstagramGlyph extends StatelessWidget {
-    final double size;
+    static const double _size = 24;
 
-    const _InstagramGlyph({this.size = 24});
+    const _InstagramGlyph();
 
     @override
     Widget build(BuildContext context) {
         final Color color = IconTheme.of(context).color ?? AppColors.n600;
 
         return SizedBox(
-            width: size,
-            height: size,
+            width: _size,
+            height: _size,
             child: CustomPaint(
                 painter: _InstagramPainter(color),
                 isComplex: false,

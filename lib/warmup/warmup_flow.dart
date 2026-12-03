@@ -104,7 +104,7 @@ class _WarmupFlowState extends State<WarmupFlow> {
     void _initializeData() async {
         await warmup.setWarmup();
         setState(() {
-            warmupParts.addAll(warmup.warmup_parts);
+            warmupParts.addAll(warmup.warmupParts);
         });
     }    
 

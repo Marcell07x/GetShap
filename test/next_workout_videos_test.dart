@@ -70,8 +70,8 @@ void main() {
             final Set<String> videos = await nextWorkoutVideos();
 
             final WorkoutA workout = WorkoutA();
-            await workout.SetExerA();
-            expect(videos, containsAll(videosOf(workout.workout_partsA)), reason: 'level $level');
+            await workout.setExerA();
+            expect(videos, containsAll(videosOf(workout.workoutPartsA)), reason: 'level $level');
         }
     });
 
@@ -84,10 +84,10 @@ void main() {
                     final Set<String> videos = await nextWorkoutVideos();
 
                     final WorkoutB workout = WorkoutB();
-                    await workout.SetExerB();
+                    await workout.setExerB();
                     expect(
                         videos,
-                        containsAll(videosOf(workout.workout_partsB)),
+                        containsAll(videosOf(workout.workoutPartsB)),
                         reason: 'level $level, legs $legs, core $core',
                     );
                 }
@@ -99,7 +99,7 @@ void main() {
         user(129);
         final Warmup none = Warmup();
         await none.setWarmup();
-        expect(none.warmup_parts, isEmpty);
+        expect(none.warmupParts, isEmpty);
 
         // Its first level, the first level of workout B, and where its third
         // exercise changes.
@@ -109,7 +109,7 @@ void main() {
 
             final Warmup warmup = Warmup();
             await warmup.setWarmup();
-            expect(videos, containsAll(videosOf(warmup.warmup_parts)), reason: 'level $level');
+            expect(videos, containsAll(videosOf(warmup.warmupParts)), reason: 'level $level');
         }
     });
 
@@ -135,7 +135,7 @@ void main() {
             await warmup.setWarmup();
             expect(
                 videos,
-                containsAll(videosOf(warmup.warmup_parts)),
+                containsAll(videosOf(warmup.warmupParts)),
                 reason: 'park level $parkLevel, warm-up',
             );
         }
@@ -157,9 +157,9 @@ void main() {
                 final Set<String> videos = await nextWorkoutVideos();
 
                 final WorkoutB workout = WorkoutB();
-                await workout.SetExerB();
-                final PullTest pullTest = (await PullTest.start(workout.workout_partsB))!;
-                final List<int> slots = WorkoutBPark.pullSlots(workout.workout_partsB);
+                await workout.setExerB();
+                final PullTest pullTest = (await PullTest.start(workout.workoutPartsB))!;
+                final List<int> slots = WorkoutBPark.pullSlots(workout.workoutPartsB);
                 for (int i = 0; i < results.length; i++) {
                     await pullTest.record(slots[i], results[i]);
                 }

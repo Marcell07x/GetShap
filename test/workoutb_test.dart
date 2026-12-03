@@ -22,9 +22,9 @@ void main() {
             'age': 1,
         });
         final WorkoutB workout = WorkoutB();
-        await workout.SetExerB();
-        await WorkoutBReps().SetRepsB(workout.workout_partsB);
-        return workout.workout_partsB;
+        await workout.setExerB();
+        await WorkoutBReps().setRepsB(workout.workoutPartsB);
+        return workout.workoutPartsB;
     }
 
     test('every part has reps in every level band', () async {

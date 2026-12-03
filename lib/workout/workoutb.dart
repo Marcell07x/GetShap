@@ -13,24 +13,24 @@ class WorkoutB {
     LegSwitch legSwitch = LegSwitch();
     CoreSwitch coreSwitch = CoreSwitch();
 
-    List<Map<String, String>> workout_partsB = [];
+    List<Map<String, String>> workoutPartsB = [];
 
     late int _pushe;
     late int _pulle;
     late int _legse;
 
-    late var _coreex;
-    late var _pushex;
-    late var _pullex;
-    late var _legsex;
+    late Map<String, String> _coreex;
+    late Map<String, String> _pushex;
+    late Map<String, String> _pullex;
+    late Map<String, String> _legsex;
 
-    late var _pushexp;
-    late var _legsexp;
+    late Map<String, String> _pushexp;
+    late Map<String, String> _legsexp;
 
-    late var _pushexpp;
-    late var _legsexpp;
+    late Map<String, String> _pushexpp;
+    late Map<String, String> _legsexpp;
 
-    Future<void> SetExerB() async {
+    Future<void> setExerB() async {
         await legSwitch.getSwitch();
         await coreSwitch.getSwitch();
         await workoutLevel.getLevel();
@@ -69,7 +69,7 @@ class WorkoutB {
 
         if (_levelE < 190) {
             // 150-189: still the variation the user stepped up to at 90; 190 brings the next one.
-            workout_partsB = [
+            workoutPartsB = [
                 {..._pushex}, {..._pullex}, {..._legsex},
                 {..._pushex}, {..._pullex}, {..._legsex},
                 {..._pushex}, {..._pullex}, {..._legsex}
@@ -77,33 +77,33 @@ class WorkoutB {
         } else if (_levelE < 230) {
             // 190+: the next push variation enters as a single set, placed SECOND (idx3)
             // so a lighter set leads into it - extra ramp-up for the new variation.
-            workout_partsB = [
+            workoutPartsB = [
                 {..._pushex}, {..._pullex}, {..._legsex},
                 {..._pushexp}, {..._pullex}, {..._legsex},
                 {..._pushex}, {..._pullex}, {..._legsex}
             ];
         } else if (_levelE < 310) {
             // 230+: second harder-push set added.
-            workout_partsB = [
+            workoutPartsB = [
                 {..._pushexp}, {..._pullex}, {..._legsex},
                 {..._pushexp}, {..._pullex}, {..._legsex},
                 {..._pushex}, {..._pullex}, {..._legsex}
             ];
         } else if (_levelE < 350) {
-            workout_partsB = [
+            workoutPartsB = [
                 {..._pushexp}, {..._pullex}, {..._legsex},
                 {..._pushexp}, {..._pullex}, {..._legsex},
                 {..._pushexp}, {..._pullex}, {..._legsex}
             ];
         } else if (_levelE < 390) {
-            workout_partsB = [
+            workoutPartsB = [
                 {..._pushexp}, {..._pullex}, {..._legsex},
                 {..._pushexp}, {..._pullex}, {..._legsex},
                 {..._pushexp}, {..._pullex}, {..._legsex},
                 {..._pushex}, {..._pullex}, {..._legsex}
             ];
         } else if (_levelE < 430) {
-            workout_partsB = [
+            workoutPartsB = [
                 {..._pushexp}, {..._pullex}, {..._legsexp},
                 {..._pushexp}, {..._pullex}, {..._legsexp},
                 {..._pushexp}, {..._pullex}, {..._legsexp},
@@ -111,21 +111,21 @@ class WorkoutB {
             ];
         } else if (_levelE < 470) {
             // 430+: core enters, appended to the first two blocks.
-            workout_partsB = [
+            workoutPartsB = [
                 {..._pushexp}, {..._pullex}, {..._legsexp}, {..._coreex},
                 {..._pushexp}, {..._pullex}, {..._legsexp}, {..._coreex},
                 {..._pushexp}, {..._pullex}, {..._legsexp},
                 {..._pushexp}, {..._pullex}, {..._legsexp}
             ];
         } else if (_levelE < 510) {
-            workout_partsB = [
+            workoutPartsB = [
                 {..._pushexp}, {..._pullex}, {..._legsexp}, {..._coreex},
                 {..._pushexpp}, {..._pullex}, {..._legsexpp}, {..._coreex},
                 {..._pushexp}, {..._pullex}, {..._legsexp},
                 {..._pushexp}, {..._pullex}, {..._legsexp}
             ];
         } else if (_levelE < 550) {
-            workout_partsB = [
+            workoutPartsB = [
                 {..._pushexp}, {..._pullex}, {..._legsexp}, {..._coreex},
                 {..._pushexpp}, {..._pullex}, {..._legsexpp}, {..._coreex},
                 {..._pushexpp}, {..._pullex}, {..._legsexpp},
@@ -134,7 +134,7 @@ class WorkoutB {
         } else {
             // 550+: a fifth round, on the lighter variations, as the fourth
             // came at 350.
-            workout_partsB = [
+            workoutPartsB = [
                 {..._pushexp}, {..._pullex}, {..._legsexp}, {..._coreex},
                 {..._pushexpp}, {..._pullex}, {..._legsexpp}, {..._coreex},
                 {..._pushexpp}, {..._pullex}, {..._legsexpp},
@@ -145,6 +145,6 @@ class WorkoutB {
 
         // In a park only the pull exercises differ: they come from the park
         // ladder instead.
-        await WorkoutBPark.parkify(workout_partsB);
+        await WorkoutBPark.parkify(workoutPartsB);
     }
 }

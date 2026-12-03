@@ -130,7 +130,7 @@ void main() {
                 QuestionOption('15 fölött', 1),
             ],
             nextLabel: 'Tovább',
-            onNext: (_, __) {},
+            onNext: (_, _) {},
         ),
         'health warning': () => const FinishWarning(),
         'workout place': () => const WorkoutPlacePage(),

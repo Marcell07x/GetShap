@@ -42,7 +42,7 @@ void main() {
         });
         final Warmup warmup = Warmup();
         await warmup.setWarmup();
-        return warmup.warmup_parts;
+        return warmup.warmupParts;
     }
 
     group('on the park ladder', () {
