@@ -457,7 +457,7 @@ abstract class AppLocalizations {
   /// No description provided for @testRepsHint.
   ///
   /// In en, this message translates to:
-  /// **'Do as many as you can, then enter how many you did.'**
+  /// **'As many as you can, up to 20.'**
   String get testRepsHint;
 
   /// No description provided for @seconds.

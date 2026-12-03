@@ -189,8 +189,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get reps => 'Ismétlés';
 
   @override
-  String get testRepsHint =>
-      'Csináld meg, ahányat csak tudsz, aztán írd be, hány sikerült.';
+  String get testRepsHint => 'Ahányat csak tudsz, legfeljebb 20-at.';
 
   @override
   String get seconds => 'Másodperc';

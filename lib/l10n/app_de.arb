@@ -66,7 +66,7 @@
     "nextWorkoutTomorrow": "Morgen kannst du wieder trainieren!",
     "nextWorkoutDays": "Noch {days} Tage bis zum nächsten Training",
     "reps": "Wiederholungen",
-    "testRepsHint": "Mach so viele, wie du schaffst, und trag dann ein, wie viele es waren.",
+    "testRepsHint": "So viele wie möglich, höchstens 20.",
     "seconds": "Sekunden",
     "next": "Weiter",
     "save": "Speichern",

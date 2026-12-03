@@ -189,8 +189,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reps => 'Repetitions';
 
   @override
-  String get testRepsHint =>
-      'Do as many as you can, then enter how many you did.';
+  String get testRepsHint => 'As many as you can, up to 20.';
 
   @override
   String get seconds => 'Seconds';

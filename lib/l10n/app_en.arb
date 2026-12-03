@@ -71,7 +71,7 @@
         }
     },
     "reps": "Repetitions",
-    "testRepsHint": "Do as many as you can, then enter how many you did.",
+    "testRepsHint": "As many as you can, up to 20.",
     "seconds": "Seconds",
     "next": "Next",
     "save": "Save",

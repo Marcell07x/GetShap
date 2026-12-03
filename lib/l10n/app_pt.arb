@@ -66,7 +66,7 @@
     "nextWorkoutTomorrow": "Amanhã você já pode treinar de novo!",
     "nextWorkoutDays": "Faltam {days} dias para o próximo treino",
     "reps": "Repetições",
-    "testRepsHint": "Faça o máximo que conseguir e depois digite quantas você fez.",
+    "testRepsHint": "O máximo que conseguir, até 20.",
     "seconds": "Segundos",
     "next": "Próximo",
     "save": "Salvar",

@@ -197,8 +197,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get reps => 'повторений';
 
   @override
-  String get testRepsHint =>
-      'Сделай столько, сколько сможешь, и впиши, сколько получилось.';
+  String get testRepsHint => 'Сколько сможешь, но не больше 20.';
 
   @override
   String get seconds => 'секунд';

@@ -189,8 +189,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get reps => 'Tekrar';
 
   @override
-  String get testRepsHint =>
-      'Yapabildiğin kadar yap, sonra kaç tane yaptığını yaz.';
+  String get testRepsHint => 'Yapabildiğin kadar, en fazla 20.';
 
   @override
   String get seconds => 'Saniye';

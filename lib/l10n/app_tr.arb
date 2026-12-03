@@ -66,7 +66,7 @@
     "nextWorkoutTomorrow": "Yarın yine antrenman yapabilirsin!",
     "nextWorkoutDays": "Sonraki antrenmana {days} gün var",
     "reps": "Tekrar",
-    "testRepsHint": "Yapabildiğin kadar yap, sonra kaç tane yaptığını yaz.",
+    "testRepsHint": "Yapabildiğin kadar, en fazla 20.",
     "seconds": "Saniye",
     "next": "İleri",
     "save": "Kaydet",

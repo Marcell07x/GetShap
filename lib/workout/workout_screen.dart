@@ -108,90 +108,6 @@ class _WorkoutScreenState extends State<WorkoutScreen> {
         _initializeVideo();
     }
 
-    /// Starts the exercise's video, downloading it first if it is not on the
-    /// device yet. The spinner stays up meanwhile. If the video cannot be
-    /// downloaded, a message with a retry button takes its place.
-    Future<void> _initializeVideo() async {
-        final int request = ++_videoRequest;
-        final VideoPlayerController controller;
-        if (kIsWeb) {
-            // A browser cannot keep the file: it plays the video from the server.
-            controller = VideoPlayerController.networkUrl(ExerciseVideos.url(widget.videoPath));
-        } else {
-            final File? file = await ExerciseVideos.get(widget.videoPath);
-            // Another exercise came, or the screen was left, while it downloaded.
-            if (!mounted || request != _videoRequest) return;
-            if (file == null) {
-                setState(() => _videoMissing = true);
-                return;
-            }
-            controller = VideoPlayerController.file(file);
-        }
-        _controller = controller;
-
-        try {
-            await controller.initialize();
-        } catch (e) {
-            if (!mounted || controller != _controller) return;
-            setState(() => _videoMissing = true);
-            return;
-        }
-        if (!mounted || controller != _controller) return;
-        setState(() {
-            _videoAspectRatio = controller.value.aspectRatio;
-        });
-        controller.setLooping(true);
-        controller.setVolume(0.0);
-        controller.play();
-    }
-
-    /// Asks for the video again, from the message shown in its place.
-    void _retryVideo() {
-        _disposeController();
-        setState(() => _videoMissing = false);
-        _initializeVideo();
-    }
-
-    void _disposeController() {
-        _controller?.dispose();
-        _controller = null;
-    }
-
-    @override
-    void didUpdateWidget(WorkoutScreen oldWidget) {
-        super.didUpdateWidget(oldWidget);
-        if (oldWidget.videoPath != widget.videoPath) {
-            _disposeController();
-            _videoMissing = false;
-            _initializeVideo();
-        }
-        if (oldWidget.description != widget.description &&
-            _descriptionScroll.hasClients) {
-            _descriptionScroll.jumpTo(0);
-        }
-        // Another exercise: the number it had, if it is a test the user is
-        // coming back to.
-        if (oldWidget.currentIndex != widget.currentIndex) {
-            _testReps.text = widget.testReps?.toString() ?? '';
-            if (_pageScroll.hasClients) _pageScroll.jumpTo(0);
-        }
-    }
-
-    @override
-    void dispose() {
-        _testReps.dispose();
-        _pageScroll.dispose();
-        _descriptionScroll.dispose();
-        _disposeController();
-        super.dispose();
-    }
-
-    /// True once there is somewhere to step back to: an earlier exercise, or
-    /// the warm-up that preceded the workout at level 130 and above.
-    bool _canGoBack(AppLocalizations loc) =>
-        widget.currentIndex > 0 ||
-        (widget.label == loc.workout && widget.level >= 130);
-
     @override
     Widget build(BuildContext context) {
         final AppLocalizations loc = AppLocalizations.of(context)!;
@@ -293,6 +209,90 @@ class _WorkoutScreenState extends State<WorkoutScreen> {
         );
     }
 
+    /// Starts the exercise's video, downloading it first if it is not on the
+    /// device yet. The spinner stays up meanwhile. If the video cannot be
+    /// downloaded, a message with a retry button takes its place.
+    Future<void> _initializeVideo() async {
+        final int request = ++_videoRequest;
+        final VideoPlayerController controller;
+        if (kIsWeb) {
+            // A browser cannot keep the file: it plays the video from the server.
+            controller = VideoPlayerController.networkUrl(ExerciseVideos.url(widget.videoPath));
+        } else {
+            final File? file = await ExerciseVideos.get(widget.videoPath);
+            // Another exercise came, or the screen was left, while it downloaded.
+            if (!mounted || request != _videoRequest) return;
+            if (file == null) {
+                setState(() => _videoMissing = true);
+                return;
+            }
+            controller = VideoPlayerController.file(file);
+        }
+        _controller = controller;
+
+        try {
+            await controller.initialize();
+        } catch (e) {
+            if (!mounted || controller != _controller) return;
+            setState(() => _videoMissing = true);
+            return;
+        }
+        if (!mounted || controller != _controller) return;
+        setState(() {
+            _videoAspectRatio = controller.value.aspectRatio;
+        });
+        controller.setLooping(true);
+        controller.setVolume(0.0);
+        controller.play();
+    }
+
+    /// Asks for the video again, from the message shown in its place.
+    void _retryVideo() {
+        _disposeController();
+        setState(() => _videoMissing = false);
+        _initializeVideo();
+    }
+
+    void _disposeController() {
+        _controller?.dispose();
+        _controller = null;
+    }
+
+    @override
+    void didUpdateWidget(WorkoutScreen oldWidget) {
+        super.didUpdateWidget(oldWidget);
+        if (oldWidget.videoPath != widget.videoPath) {
+            _disposeController();
+            _videoMissing = false;
+            _initializeVideo();
+        }
+        if (oldWidget.description != widget.description &&
+            _descriptionScroll.hasClients) {
+            _descriptionScroll.jumpTo(0);
+        }
+        // Another exercise: the number it had, if it is a test the user is
+        // coming back to.
+        if (oldWidget.currentIndex != widget.currentIndex) {
+            _testReps.text = widget.testReps?.toString() ?? '';
+            if (_pageScroll.hasClients) _pageScroll.jumpTo(0);
+        }
+    }
+
+    @override
+    void dispose() {
+        _testReps.dispose();
+        _pageScroll.dispose();
+        _descriptionScroll.dispose();
+        _disposeController();
+        super.dispose();
+    }
+
+    /// True once there is somewhere to step back to: an earlier exercise, or
+    /// the warm-up that preceded the workout at level 130 and above.
+    bool _canGoBack(AppLocalizations loc) =>
+        widget.currentIndex > 0 ||
+        (widget.label == loc.workout && widget.level >= 130);
+
     /// On a test still to be entered, Save first asks whether the number is
     /// right, then hands it over: once saved, it cannot change.
     Future<void> _next() async {
@@ -319,20 +319,24 @@ class _WorkoutScreenState extends State<WorkoutScreen> {
 
     /// The top of the page, the same for an exercise and a test.
     List<Widget> _buildHeader() {
+
+        double headerSpacing = _isTest ? AppSpacing.xs : AppSpacing.md;
+        TextStyle exerNameStyle = _isTest ? AppText.titleLarge : AppText.headlineMedium;
+
         return <Widget>[
             const SizedBox(height: AppSpacing.md),
             AppStepProgress(
                 total: widget.totalWorkouts,
                 completed: widget.currentIndex + 1,
             ),
-            const SizedBox(height: AppSpacing.xl),
+            SizedBox(height: headerSpacing),
             _buildVideo(context),
-            const SizedBox(height: AppSpacing.xxl),
+            SizedBox(height: headerSpacing),
             // Left-aligned: centred, a heading reads as a poster
             // caption. This is the name of the thing you are doing.
             Text(
                 widget.exerciseName,
-                style: AppText.headlineMedium.copyWith(color: AppColors.n900),
+                style: exerNameStyle.copyWith(color: AppColors.n900),
             ),
             const SizedBox(height: AppSpacing.md),
         ];
@@ -363,8 +367,8 @@ class _WorkoutScreenState extends State<WorkoutScreen> {
                     runSpacing: AppSpacing.sm,
                     children: <Widget>[
                         SizedBox(
-                            // Three digits at display size, at any font scale.
-                            width: MediaQuery.textScalerOf(context).scale(128),
+                            // Two digits at display size, at any font scale.
+                            width: MediaQuery.textScalerOf(context).scale(88),
                             child: TextField(
                                 controller: _testReps,
                                 enabled: _isEntering,
@@ -372,13 +376,19 @@ class _WorkoutScreenState extends State<WorkoutScreen> {
                                 textInputAction: TextInputAction.done,
                                 inputFormatters: <TextInputFormatter>[
                                     FilteringTextInputFormatter.digitsOnly,
-                                    LengthLimitingTextInputFormatter(3),
+                                    LengthLimitingTextInputFormatter(2),
                                 ],
                                 textAlign: TextAlign.center,
                                 style: AppText.numeral(AppText.displaySmall).copyWith(
                                     color: numberColor,
                                 ),
-                                decoration: const InputDecoration(isDense: true),
+                                decoration: const InputDecoration(
+                                    isDense: true,
+                                    contentPadding: EdgeInsets.symmetric(
+                                        horizontal: AppSpacing.sm,
+                                        vertical: AppSpacing.xs,
+                                    ),
+                                ),
                             ),
                         ),
                         Text(

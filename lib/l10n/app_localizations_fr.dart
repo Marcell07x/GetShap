@@ -190,8 +190,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get reps => 'Répétitions';
 
   @override
-  String get testRepsHint =>
-      'Fais-en autant que tu peux, puis note combien tu en as fait.';
+  String get testRepsHint => 'Autant que possible, 20 au maximum.';
 
   @override
   String get seconds => 'Secondes';
