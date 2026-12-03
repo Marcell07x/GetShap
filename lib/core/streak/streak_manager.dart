@@ -4,10 +4,10 @@ import 'package:getshap/core/debug_clock.dart';
 import 'package:getshap/core/streak/streak_date_utils.dart';
 import 'package:getshap/core/streak/streak_state.dart';
 
-//goal: workout streak with a single storable streak freeze
+//goal: workout streak with up to maxFreeze (2) storable streak freezes
 //
 //      every finished workout increases the streak by 1 (max once a day),
-//      a penalty (_fail) uses up the freeze if there is one, otherwise
+//      a penalty (_fail) uses up one freeze if there is one, otherwise
 //      the streak resets to 0
 //
 //      phase A (level < 150): one workout is expected every day, every
@@ -19,17 +19,22 @@ import 'package:getshap/core/streak/streak_state.dart';
 //      what is still doable. At the week rollover the (possibly lowered)
 //      goal is checked one more time.
 //
-//      freeze recharge: two consecutive weeks with at least 4 (phase A)
-//      or 3 (phase B) workouts refill the empty freeze slot - this only
-//      looks at the weekly workout counts, not at the streak. The grant
-//      happens right at the workout that completes the second week, so
-//      the freeze is visible the moment it is earned
+//      freeze recharge: every week with at least 4 (phase A) or 3
+//      (phase B) workouts adds one freeze, as long as fewer than maxFreeze
+//      are stored - this only looks at the weekly workout counts, not at
+//      the streak. The grant happens right at the workout that makes the
+//      week qualify, so the freeze is visible the moment it is earned
 //
 //      the days since the last check are replayed one by one, so the
 //      result is the same as if the app had been opened every day
 class StreakManager {
     static const int _phaseBLevel = 150;
     static const int _weeklyTarget = 3;
+    //most freezes that can be stored at once (the streak page shows this
+    //many slots)
+    static const int maxFreeze = 2;
+    //consecutive qualifying weeks that earn one freeze
+    static const int _qualWeeksNeeded = 1;
 
     //serialize every load-process-save so two operations (e.g. a workout
     //completion and a concurrent home refresh) can never interleave their
@@ -82,13 +87,13 @@ class StreakManager {
             }
 
             //freeze recharge right when it is earned: this workout made the
-            //week reach the target and the previous week qualified too
+            //week reach the target and enough weeks before it qualified too
             int level = prefs.getInt('level') ?? 1;
             if (state.weekCount >= _rechargeNeed(level) &&
-                state.qualWeeks >= 1 &&
-                state.freeze == 0 &&
+                state.qualWeeks >= _qualWeeksNeeded - 1 &&
+                state.freeze < maxFreeze &&
                 state.grantedWeekStart != state.weekStart) {
-                state.freeze = 1;
+                state.freeze++;
                 state.grantedWeekStart = state.weekStart;
             }
         }
@@ -120,7 +125,7 @@ class StreakManager {
                 //phase A: the day before d is over, it had to be covered
                 //by a workout or by the freeze
                 if (state.streak > 0 && state.lastStreakDate < d - 1) {
-                    bool hadFreeze = state.freeze == 1;
+                    bool hadFreeze = state.freeze > 0;
                     _fail(state, d - 1);
                     if (hadFreeze) {
                         state.lastStreakDate = d - 1;
@@ -163,11 +168,12 @@ class StreakManager {
 
     //closes the week that ended right before newWeekStart
     static void _rollWeek(StreakState state, int level, int newWeekStart) {
-        //freeze recharge: two consecutive weeks reaching the recharge
-        //target refill the empty freeze slot
+        //freeze recharge: a week reaching the recharge target adds a
+        //freeze, unless that already happened right after a workout (e.g.
+        //this week only qualifies now, under the phase B target)
         if (state.weekCount >= _rechargeNeed(level)) {
             if (state.grantedWeekStart == state.weekStart) {
-                //the grant of this pair already happened after a workout
+                //the grant for this week already happened after a workout
                 state.qualWeeks = 0;
             } else {
                 state.qualWeeks++;
@@ -175,9 +181,9 @@ class StreakManager {
         } else {
             state.qualWeeks = 0;
         }
-        if (state.qualWeeks >= 2) {
-            if (state.freeze == 0) {
-                state.freeze = 1;
+        if (state.qualWeeks >= _qualWeeksNeeded) {
+            if (state.freeze < maxFreeze) {
+                state.freeze++;
             }
             state.qualWeeks = 0;
         }
@@ -195,10 +201,10 @@ class StreakManager {
         state.weekStart = newWeekStart;
     }
 
-    //one penalty: the freeze absorbs it, otherwise the streak resets
+    //one penalty: a stored freeze absorbs it, otherwise the streak resets
     static void _fail(StreakState state, int failDay) {
-        if (state.freeze == 1) {
-            state.freeze = 0;
+        if (state.freeze > 0) {
+            state.freeze--;
             state.freezeDays.add(failDay);
         } else {
             state.streak = 0;

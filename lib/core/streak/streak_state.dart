@@ -6,7 +6,7 @@ import 'package:getshap/core/streak/streak_date_utils.dart';
 class StreakState {
     //current streak value
     int streak;
-    //stored streak freeze (0 or 1, max 1 can be stored)
+    //stored streak freezes (0..StreakManager.maxFreeze)
     int freeze;
     //last day credited with a workout (or covered by a freeze in phase A)
     int lastStreakDate;
@@ -22,7 +22,8 @@ class StreakState {
     int weekCount;
     //workouts required from that week (3 in phase B, lowered after a fail)
     int weekReq;
-    //consecutive weeks that qualified for the freeze recharge
+    //consecutive weeks that qualified for the freeze recharge and have not
+    //earned a freeze yet
     int qualWeeks;
     //last day the day-by-day processing has handled
     int lastProcessed;

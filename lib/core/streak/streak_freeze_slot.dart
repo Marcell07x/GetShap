@@ -1,34 +1,32 @@
 import 'package:flutter/material.dart';
 
+import 'package:getshap/core/streak/streak_manager.dart';
 import 'package:getshap/l10n/app_localizations.dart';
 import 'package:getshap/theme/app_colors.dart';
 import 'package:getshap/theme/app_spacing.dart';
 import 'package:getshap/theme/app_typography.dart';
 
-//goal: the freeze slot at the bottom of the streak page: a framed box
-//      that shows the stored freeze (empty if there is none) + its name
+//goal: the freeze slots at the bottom of the streak page: one framed box
+//      per freeze the app can store (filled for the stored ones, empty
+//      for the rest) + the name and the count
 //
-// The slot is a single box because a single freeze is all the app ever stores
-// (`streakFreeze` in prefs is 0 or 1). That was invisible before: one empty
-// square says nothing about whether a second one could ever appear beside it,
-// so the count is now spelled out as "0 / 1" next to the name. A capacity
-// reads the same in every language, which is why it is a numeral rather than a
-// new string to translate.
+// One box per storable freeze, so the empty ones show there is room for more.
+// The count is also spelled out as "1 / 2" next to the name: a capacity reads
+// the same in every language, which is why it is a numeral rather than a new
+// string to translate.
 class StreakFreezeSlot extends StatelessWidget {
-    final bool hasFreeze;
+    /// How many freezes are stored right now (`streakFreeze` in prefs).
+    final int count;
 
-    /// How many freezes can be banked at once. One, today — named rather than
-    /// hardcoded into the label so the day it changes, this still tells the
-    /// truth.
-    static const int capacity = 1;
+    /// How many freezes can be banked at once, as StreakManager allows.
+    static const int capacity = StreakManager.maxFreeze;
 
-    const StreakFreezeSlot({super.key, required this.hasFreeze});
+    const StreakFreezeSlot({super.key, required this.count});
 
     @override
     Widget build(BuildContext context) {
         final AppLocalizations loc = AppLocalizations.of(context)!;
-        final Color ink = hasFreeze ? AppColors.freeze : AppColors.n300;
-        final int stored = hasFreeze ? 1 : 0;
+        final int stored = count.clamp(0, capacity);
 
         return Semantics(
             label: loc.streakFreeze,
@@ -36,16 +34,10 @@ class StreakFreezeSlot extends StatelessWidget {
             child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: <Widget>[
-                    Container(
-                        width: 64,
-                        height: 64,
-                        decoration: BoxDecoration(
-                            color: hasFreeze ? AppColors.freezeSubtle : AppColors.n100,
-                            border: Border.all(color: ink, width: 2.0),
-                            borderRadius: AppRadius.all(AppRadius.md),
-                        ),
-                        child: Icon(Icons.ac_unit, color: ink, size: 32),
-                    ),
+                    for (int i = 0; i < capacity; i++) ...<Widget>[
+                        if (i > 0) const SizedBox(width: AppSpacing.sm),
+                        _box(filled: i < stored),
+                    ],
                     const SizedBox(width: AppSpacing.lg),
                     // Flexible, so at a large system font the name wraps
                     // instead of running off the right edge.
@@ -57,7 +49,7 @@ class StreakFreezeSlot extends StatelessWidget {
                                 Text(
                                     loc.streakFreeze,
                                     style: AppText.titleMedium.copyWith(
-                                        color: hasFreeze ? AppColors.n900 : AppColors.n500,
+                                        color: stored > 0 ? AppColors.n900 : AppColors.n500,
                                     ),
                                 ),
                                 const SizedBox(height: AppSpacing.xxs),
@@ -72,6 +64,22 @@ class StreakFreezeSlot extends StatelessWidget {
                     ),
                 ],
             ),
+        );
+    }
+
+    /// One slot: coloured with a snowflake when it holds a freeze, a quiet
+    /// outline when it is empty.
+    Widget _box({required bool filled}) {
+        final Color ink = filled ? AppColors.freeze : AppColors.n300;
+        return Container(
+            width: 64,
+            height: 64,
+            decoration: BoxDecoration(
+                color: filled ? AppColors.freezeSubtle : AppColors.n100,
+                border: Border.all(color: ink, width: 2.0),
+                borderRadius: AppRadius.all(AppRadius.md),
+            ),
+            child: Icon(Icons.ac_unit, color: ink, size: 32),
         );
     }
 }

@@ -24,7 +24,7 @@ class _StreakPageState extends State<StreakPage> {
     bool _loading = true;
     int _streak = 0;
     bool _lit = false;
-    bool _hasFreeze = false;
+    int _freezeCount = 0;
     int _startDate = 0;
     bool _todayPending = true;
     Set<int> _freezeDays = {};
@@ -43,7 +43,7 @@ class _StreakPageState extends State<StreakPage> {
         if (!mounted) return;
         setState(() {
             _streak = prefs.getInt('streak') ?? 0;
-            _hasFreeze = (prefs.getInt('streakFreeze') ?? 0) == 1;
+            _freezeCount = prefs.getInt('streakFreeze') ?? 0;
             _startDate = prefs.getInt('streakStartDate') ?? 0;
             _freezeDays = (prefs.getStringList('streakFreezeDays') ?? []).map(int.parse).toSet();
             _workoutDays = (prefs.getStringList('streakWorkoutDays') ?? []).map(int.parse).toSet();
@@ -99,7 +99,7 @@ class _StreakPageState extends State<StreakPage> {
                                             top: AppSpacing.xxl,
                                             bottom: AppSpacing.xxxl,
                                         ),
-                                        child: StreakFreezeSlot(hasFreeze: _hasFreeze),
+                                        child: StreakFreezeSlot(count: _freezeCount),
                                     ),
                                 ],
                             ),

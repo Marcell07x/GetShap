@@ -66,85 +66,110 @@ void main() {
             expect(prefs.getStringList('streakFreezeDays'), isEmpty);
         });
 
-        test('two weeks with 4+ workouts recharge the freeze, even if the streak died', () async {
+        test('two missed days with 2 freezes keep the streak', () async {
+            final prefs = await setup({'level': 100, 'streakFreeze': 2});
+            await StreakManager.onWorkoutCompleted(now: day(0));
+            //day(1) and day(2) are skipped
+            await StreakManager.onWorkoutCompleted(now: day(3));
+            expect(prefs.getInt('streak'), 2);
+            expect(prefs.getInt('streakFreeze'), 0);
+            expect(prefs.getStringList('streakFreezeDays'), [
+                StreakDateUtils.dayNum(day(1)).toString(),
+                StreakDateUtils.dayNum(day(2)).toString(),
+            ]);
+        });
+
+        test('a week with 4 workouts grants a freeze at the 4th, even if the streak died', () async {
             final prefs = await setup({'level': 100});
-            //week 1: Mon-Thu, Friday is missed -> streak resets on Saturday
-            for (int i = 0; i <= 3; i++) {
-                await StreakManager.onWorkoutCompleted(now: day(i));
-            }
-            await StreakManager.checkStreak(now: day(5));
-            expect(prefs.getInt('streak'), 0);
-            //week 2: Mon-Thu again, the 4th workout grants right away
-            for (int i = 7; i <= 10; i++) {
-                await StreakManager.onWorkoutCompleted(now: day(i));
-            }
+            //Mon, Tue, Wednesday is missed -> the streak resets on Thursday
+            await StreakManager.onWorkoutCompleted(now: day(0));
+            await StreakManager.onWorkoutCompleted(now: day(1));
+            await StreakManager.onWorkoutCompleted(now: day(3));
+            expect(prefs.getInt('streak'), 1, reason: 'Thursday restarted the streak');
+            expect(prefs.getInt('streakFreeze'), 0, reason: 'only 3 workouts this week yet');
+            //Friday is the 4th workout of the week
+            await StreakManager.onWorkoutCompleted(now: day(4));
             expect(prefs.getInt('streakFreeze'), 1, reason: 'granted at the 4th workout already');
             //training continues, so nothing burns the fresh freeze
-            for (int i = 11; i <= 13; i++) {
-                await StreakManager.onWorkoutCompleted(now: day(i));
-            }
-            //Monday of week 3: the rollover does not count the pair again
-            await StreakManager.checkStreak(now: day(14));
+            await StreakManager.onWorkoutCompleted(now: day(5));
+            await StreakManager.onWorkoutCompleted(now: day(6));
+            //Monday of week 2: the rollover does not count the week again
+            await StreakManager.checkStreak(now: day(7));
             expect(prefs.getInt('streakFreeze'), 1);
             expect(prefs.getInt('streakQualWeeks'), 0);
         });
 
-        test('a week under 4 workouts breaks the recharge chain', () async {
+        test('every good week adds a freeze, but never more than 2', () async {
             final prefs = await setup({'level': 100});
             for (int i = 0; i <= 3; i++) {
                 await StreakManager.onWorkoutCompleted(now: day(i));
             }
-            //week 2: only 3 workouts
-            for (int i = 7; i <= 9; i++) {
+            expect(prefs.getInt('streakFreeze'), 1, reason: 'week 1 earned the first one');
+            for (int i = 4; i <= 10; i++) {
                 await StreakManager.onWorkoutCompleted(now: day(i));
             }
-            await StreakManager.checkStreak(now: day(14));
+            expect(prefs.getInt('streakFreeze'), 2, reason: 'week 2 added the second one');
+            for (int i = 11; i <= 20; i++) {
+                await StreakManager.onWorkoutCompleted(now: day(i));
+            }
+            await StreakManager.checkStreak(now: day(21));
+            expect(prefs.getInt('streakFreeze'), 2, reason: 'week 3 found both slots full');
+            expect(prefs.getInt('streakQualWeeks'), 0);
+            expect(prefs.getInt('streak'), 21);
+        });
+
+        test('a week under 4 workouts earns no freeze', () async {
+            final prefs = await setup({'level': 100});
+            for (int i = 0; i <= 2; i++) {
+                await StreakManager.onWorkoutCompleted(now: day(i));
+            }
+            await StreakManager.checkStreak(now: day(7));
             expect(prefs.getInt('streakFreeze'), 0);
             expect(prefs.getInt('streakQualWeeks'), 0);
         });
     });
 
     group('phase B (level >= 150)', () {
-        test('Mon/Wed/Fri workouts survive the rollover and qualify', () async {
+        test('Mon/Wed/Fri workouts survive the rollover and earn a freeze', () async {
             final prefs = await setup({'level': 200});
             await StreakManager.onWorkoutCompleted(now: day(0));
             await StreakManager.onWorkoutCompleted(now: day(2));
             await StreakManager.onWorkoutCompleted(now: day(4));
             await StreakManager.checkStreak(now: day(7));
             expect(prefs.getInt('streak'), 3);
-            expect(prefs.getInt('streakQualWeeks'), 1);
+            expect(prefs.getInt('streakFreeze'), 1);
         });
 
-        test('two qualifying weeks recharge the freeze', () async {
+        test('two qualifying weeks bank two freezes', () async {
             final prefs = await setup({'level': 200});
             for (final i in [0, 2, 4, 7, 9, 11]) {
                 await StreakManager.onWorkoutCompleted(now: day(i));
             }
             await StreakManager.checkStreak(now: day(14));
-            expect(prefs.getInt('streakFreeze'), 1);
+            expect(prefs.getInt('streakFreeze'), 2);
             expect(prefs.getInt('streak'), 6);
         });
 
-        test('the freeze shows up right at the workout completing the 2nd good week', () async {
+        test('the freeze shows up right at the 3rd workout of the week', () async {
             final prefs = await setup({'level': 200});
-            for (final i in [0, 2, 4, 7, 9]) {
-                await StreakManager.onWorkoutCompleted(now: day(i));
-            }
-            expect(prefs.getInt('streakFreeze'), 0, reason: 'week 2 has only 2 workouts yet');
-            //Friday of week 2: the 3rd workout completes the pair
-            await StreakManager.onWorkoutCompleted(now: day(11));
+            await StreakManager.onWorkoutCompleted(now: day(0));
+            await StreakManager.onWorkoutCompleted(now: day(2));
+            expect(prefs.getInt('streakFreeze'), 0, reason: 'only 2 workouts yet');
+            //Friday: the 3rd workout makes the week qualify
+            await StreakManager.onWorkoutCompleted(now: day(4));
             expect(prefs.getInt('streakFreeze'), 1, reason: 'granted before any rollover');
-            //the rollover must not count the same pair again
-            await StreakManager.checkStreak(now: day(14));
+            //the rollover must not count the same week again
+            await StreakManager.checkStreak(now: day(7));
             expect(prefs.getInt('streakFreeze'), 1);
-            expect(prefs.getInt('streakQualWeeks'), 0, reason: 'pair is spent, next one needs two new weeks');
+            expect(prefs.getInt('streakQualWeeks'), 0);
         });
 
         test('0 workouts by Thursday: freeze is used, 2 workouts save the week', () async {
-            final prefs = await setup({'level': 200, 'streakFreeze': 1});
+            final prefs = await setup({'level': 200});
             await StreakManager.onWorkoutCompleted(now: day(0));
             await StreakManager.onWorkoutCompleted(now: day(2));
             await StreakManager.onWorkoutCompleted(now: day(4));
+            expect(prefs.getInt('streakFreeze'), 1, reason: 'week 1 earned it');
             //week 2: nothing until Thursday
             await StreakManager.checkStreak(now: day(10));
             expect(prefs.getInt('streak'), 3, reason: 'freeze saved the streak');
@@ -165,9 +190,11 @@ void main() {
 
         test('0 workouts by Thursday without freeze: reset, rebuilt streak survives', () async {
             final prefs = await setup({'level': 200});
+            //week 1 is the transition week: 2 workouts there neither earn a
+            //freeze nor get punished
             await StreakManager.onWorkoutCompleted(now: day(0));
             await StreakManager.onWorkoutCompleted(now: day(2));
-            await StreakManager.onWorkoutCompleted(now: day(4));
+            expect(prefs.getInt('streakFreeze'), 0);
             await StreakManager.checkStreak(now: day(10));
             expect(prefs.getInt('streak'), 0);
             //rebuilding with Thursday + Saturday
@@ -178,19 +205,37 @@ void main() {
         });
 
         test('first opened on Saturday with 0 workouts: freeze used and streak reset', () async {
-            final prefs = await setup({'level': 200, 'streakFreeze': 1});
+            final prefs = await setup({'level': 200});
             await StreakManager.onWorkoutCompleted(now: day(0));
             await StreakManager.onWorkoutCompleted(now: day(2));
             await StreakManager.onWorkoutCompleted(now: day(4));
             //week 2: app is not opened until Saturday
             await StreakManager.checkStreak(now: day(12));
-            expect(prefs.getInt('streak'), 0, reason: 'Thursday took the freeze, Saturday reset');
+            expect(prefs.getInt('streak'), 0,
+                reason: 'Thursday took the freeze earned in week 1, Saturday reset');
             expect(prefs.getInt('streakFreeze'), 0);
             expect(prefs.getInt('streakWeekReq'), 1);
             //one workout is enough from Saturday on
             await StreakManager.onWorkoutCompleted(now: day(12));
             await StreakManager.checkStreak(now: day(14));
             expect(prefs.getInt('streak'), 1);
+        });
+
+        test('with 2 freezes, Thursday and Saturday are both absorbed', () async {
+            final prefs = await setup({'level': 200, 'streakFreeze': 1});
+            await StreakManager.onWorkoutCompleted(now: day(0));
+            await StreakManager.onWorkoutCompleted(now: day(2));
+            await StreakManager.onWorkoutCompleted(now: day(4));
+            expect(prefs.getInt('streakFreeze'), 2, reason: 'week 1 added the second one');
+            //week 2: app is not opened until Saturday
+            await StreakManager.checkStreak(now: day(12));
+            expect(prefs.getInt('streak'), 3, reason: 'each penalty took one freeze');
+            expect(prefs.getInt('streakFreeze'), 0);
+            expect(prefs.getInt('streakWeekReq'), 1);
+            expect(prefs.getStringList('streakFreezeDays'), [
+                StreakDateUtils.dayNum(day(9)).toString(),
+                StreakDateUtils.dayNum(day(11)).toString(),
+            ]);
         });
 
         test('a 2/3 week that stayed possible until Sunday costs one freeze at rollover', () async {
@@ -207,7 +252,7 @@ void main() {
                 [StreakDateUtils.dayNum(day(6)).toString()], reason: 'marked on Sunday');
         });
 
-        test('weeks of full absence kill the streak and the recharge chain', () async {
+        test('weeks of full absence use up every freeze and kill the streak', () async {
             final prefs = await setup({'level': 200, 'streakFreeze': 1});
             await StreakManager.onWorkoutCompleted(now: day(0));
             await StreakManager.onWorkoutCompleted(now: day(2));
@@ -288,10 +333,9 @@ void main() {
 
         test('the first full phase B week is judged normally again', () async {
             final prefs = await setup({'level': 150});
-            //week 1 is the transition week
+            //week 1 is the transition week (2 workouts: no freeze earned)
             await StreakManager.onWorkoutCompleted(now: day(0));
             await StreakManager.onWorkoutCompleted(now: day(2));
-            await StreakManager.onWorkoutCompleted(now: day(4));
             //week 2 starts after phaseBSince -> the weekly rule applies
             await StreakManager.checkStreak(now: day(10));
             expect(prefs.getInt('streak'), 0, reason: 'Thursday with 0 workouts still fails');
@@ -320,7 +364,22 @@ void main() {
             //phase B from Monday on: the closed week had 7 workouts
             await StreakManager.checkStreak(now: day(8));
             expect(prefs.getInt('streak'), 7);
-            expect(prefs.getInt('streakQualWeeks'), 1);
+            expect(prefs.getInt('streakFreeze'), 1, reason: 'the 4th workout earned it');
+            expect(prefs.getInt('streakQualWeeks'), 0, reason: 'the rollover did not count it again');
+        });
+
+        test('a 3-workout phase A week closed in phase B earns its freeze at the rollover', () async {
+            //3 workouts are not enough at level 149 (4 needed), but the week
+            //is closed after the level crossed 150, where 3 is the target
+            final prefs = await setup({'level': 149});
+            await StreakManager.onWorkoutCompleted(now: day(0));
+            await StreakManager.onWorkoutCompleted(now: day(2));
+            await StreakManager.onWorkoutCompleted(now: day(4));
+            expect(prefs.getInt('streakFreeze'), 0);
+            await prefs.setInt('level', 150);
+            await StreakManager.checkStreak(now: day(7));
+            expect(prefs.getInt('streakFreeze'), 1);
+            expect(prefs.getInt('streakQualWeeks'), 0);
         });
     });
 }
