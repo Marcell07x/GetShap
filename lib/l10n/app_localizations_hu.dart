@@ -404,10 +404,12 @@ class AppLocalizationsHu extends AppLocalizations {
       'Feküdj hassal a földre. Emeld meg a fejed és a kezeid úgy, hogy a két kezed a fejed fölött összeér. Vidd el oldalt a kezeid a csípődig, majd érintsd újra össze a kezeid a fejed fölött.\nEgy oda-vissza számít egy ismétlésnek.\nVégig tartsd a levegőben a kezeid.\nNehezítésképpen fogj meg egy-egy könyvet a két kezedben.';
 
   @override
-  String get chestBwPullDesc => '';
+  String get chestBwPullDesc =>
+      '• Fogd meg fölülről a rudat.\n• Tartsd egyenesen a lábaid.\n• Tartsd leszorítva a vállaid, a törzsed felé.\n• A mozdulat tetején érintsd meg a mellkasoddal a rudat, és hátul szorítsd össze a lapockáid.\n• Kontrolláltan engedd le magad.';
 
   @override
-  String get waistBwPullDesc => '';
+  String get waistBwPullDesc =>
+      '• Fogd meg fölülről a rudat.\n• Hajlítsd be a lábaid, a talpad legyen a földön.\n• A rúd a gyomorszájad fölött legyen.\n• Tartsd leszorítva a vállaid, a törzsed felé.\n• A mozdulat tetején érintsd meg a mellkasod aljával a rudat, és hátul szorítsd össze a lapockáid.\n• Kontrolláltan engedd le magad.';
 
   @override
   String get negPullUpDesc =>
@@ -418,7 +420,8 @@ class AppLocalizationsHu extends AppLocalizations {
       '• Lógj a rúdon, a kezeid vállszélességnél kicsivel szélesebben legyenek, a tenyered nézzen előre.\n• Próbáld úgy fogni a rudat, hogy a bütykeid felfelé nézzenek, így ne csak az ujjaiddal tartsd, hanem a tenyereddel is.\n• Tartsd együtt a lábaid.\n• Felfelé menet szorítsd le a vállad.\n• Húzd fel magad, amíg az állad a rúd fölé nem ér.\n• Kontrollált tempóban ereszkedj le.';
 
   @override
-  String get monkeyBarRowsDesc => '';
+  String get monkeyBarRowsDesc =>
+      '• Akaszd be a lábad a majomlétra végére.\n• Két egymás melletti rudat fogj a kezeidben.\n• Tartsd leszorítva a vállaid, a törzsed felé.\n• A mozdulat tetején érintsd meg a mellkasoddal a rudat, és hátul szorítsd össze a lapockáid.\n• Kontrolláltan engedd le magad.\n\nHosszú tolódzkodó rudakon is csinálhatod.';
 
   @override
   String get squat1Desc =>

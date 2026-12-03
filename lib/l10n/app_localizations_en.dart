@@ -410,10 +410,12 @@ class AppLocalizationsEn extends AppLocalizations {
       'Lie face down on the floor. Raise your head and hands, touching your hands together above your head. Bring your arms out to the sides down to your hips, then touch your hands together above your head again.\nOne complete round trip counts as one repetition.\nKeep your hands elevated off the floor throughout the entire movement.\nTo make it more challenging, hold a book in each hand.';
 
   @override
-  String get chestBwPullDesc => '';
+  String get chestBwPullDesc =>
+      '• Grip the bar from above (overhand grip).\n• Keep your legs straight.\n• Keep your shoulders pressed down, toward your torso.\n• At the top, touch the bar with your chest and squeeze your shoulder blades together behind you.\n• Lower yourself in a controlled manner.';
 
   @override
-  String get waistBwPullDesc => '';
+  String get waistBwPullDesc =>
+      '• Grip the bar from above (overhand grip).\n• Bend your legs and keep your feet flat on the floor.\n• The bar should be above your upper stomach.\n• Keep your shoulders pressed down, toward your torso.\n• At the top, touch the bar with your lower chest and squeeze your shoulder blades together behind you.\n• Lower yourself in a controlled manner.';
 
   @override
   String get negPullUpDesc =>
@@ -424,7 +426,8 @@ class AppLocalizationsEn extends AppLocalizations {
       '• Hang with your hands slightly wider than shoulder-width apart, your palms facing forward.\n• Aim to hold the bar with your knuckles facing up, so you hold it with your palms too, not only with your fingers.\n• Keep your legs together.\n• Bring your shoulders down as you go up.\n• Pull yourself up until your chin is above the bar.\n• Lower yourself in a controlled manner.';
 
   @override
-  String get monkeyBarRowsDesc => '';
+  String get monkeyBarRowsDesc =>
+      '• Hook your feet over the end of the monkey bars.\n• Hold two rungs next to each other.\n• Keep your shoulders pressed down, toward your torso.\n• At the top, touch the bar with your chest and squeeze your shoulder blades together behind you.\n• Lower yourself in a controlled manner.\n\nYou can also do this on long parallel bars.';
 
   @override
   String get squat1Desc =>

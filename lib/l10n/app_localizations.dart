@@ -853,13 +853,13 @@ abstract class AppLocalizations {
   /// No description provided for @chestBwPullDesc.
   ///
   /// In en, this message translates to:
-  /// **''**
+  /// **'• Grip the bar from above (overhand grip).\n• Keep your legs straight.\n• Keep your shoulders pressed down, toward your torso.\n• At the top, touch the bar with your chest and squeeze your shoulder blades together behind you.\n• Lower yourself in a controlled manner.'**
   String get chestBwPullDesc;
 
   /// No description provided for @waistBwPullDesc.
   ///
   /// In en, this message translates to:
-  /// **''**
+  /// **'• Grip the bar from above (overhand grip).\n• Bend your legs and keep your feet flat on the floor.\n• The bar should be above your upper stomach.\n• Keep your shoulders pressed down, toward your torso.\n• At the top, touch the bar with your lower chest and squeeze your shoulder blades together behind you.\n• Lower yourself in a controlled manner.'**
   String get waistBwPullDesc;
 
   /// No description provided for @negPullUpDesc.
@@ -877,7 +877,7 @@ abstract class AppLocalizations {
   /// No description provided for @monkeyBarRowsDesc.
   ///
   /// In en, this message translates to:
-  /// **''**
+  /// **'• Hook your feet over the end of the monkey bars.\n• Hold two rungs next to each other.\n• Keep your shoulders pressed down, toward your torso.\n• At the top, touch the bar with your chest and squeeze your shoulder blades together behind you.\n• Lower yourself in a controlled manner.\n\nYou can also do this on long parallel bars.'**
   String get monkeyBarRowsDesc;
 
   /// No description provided for @squat1Desc.

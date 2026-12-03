@@ -412,10 +412,12 @@ class AppLocalizationsPt extends AppLocalizations {
       'Deite-se de bruços no chão. Levante a cabeça e as mãos, encostando as mãos uma na outra acima da cabeça. Leve os braços pelas laterais até o quadril e depois encoste as mãos de novo acima da cabeça.\nUma ida e volta completa conta como uma repetição.\nMantenha as mãos sem encostar no chão durante todo o movimento.\nPara deixar mais difícil, segure um livro em cada mão.';
 
   @override
-  String get chestBwPullDesc => '';
+  String get chestBwPullDesc =>
+      '• Segure a barra por cima (pegada pronada).\n• Mantenha as pernas esticadas.\n• Mantenha os ombros abaixados, em direção ao tronco.\n• No alto, toque a barra com o peito e junte as escápulas nas costas.\n• Desça de forma controlada.';
 
   @override
-  String get waistBwPullDesc => '';
+  String get waistBwPullDesc =>
+      '• Segure a barra por cima (pegada pronada).\n• Dobre as pernas e apoie os pés no chão.\n• A barra deve ficar acima da boca do estômago.\n• Mantenha os ombros abaixados, em direção ao tronco.\n• No alto, toque a barra com a parte de baixo do peito e junte as escápulas nas costas.\n• Desça de forma controlada.';
 
   @override
   String get negPullUpDesc =>
@@ -426,7 +428,8 @@ class AppLocalizationsPt extends AppLocalizations {
       '• Pendure-se na barra com as mãos um pouco mais afastadas que a largura dos ombros, palmas voltadas para a frente.\n• Tente segurar a barra com os nós dos dedos voltados para cima, para segurá-la também com as palmas, não só com os dedos.\n• Mantenha as pernas juntas.\n• Abaixe os ombros enquanto sobe.\n• Puxe o corpo para cima até o queixo passar da barra.\n• Desça de forma controlada.';
 
   @override
-  String get monkeyBarRowsDesc => '';
+  String get monkeyBarRowsDesc =>
+      '• Encaixe os pés na ponta da escada horizontal.\n• Segure duas barras uma ao lado da outra.\n• Mantenha os ombros abaixados, em direção ao tronco.\n• No alto, toque a barra com o peito e junte as escápulas nas costas.\n• Desça de forma controlada.\n\nVocê também pode fazer em barras paralelas longas.';
 
   @override
   String get squat1Desc =>

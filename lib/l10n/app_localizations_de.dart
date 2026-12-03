@@ -413,10 +413,12 @@ class AppLocalizationsDe extends AppLocalizations {
       'Leg dich auf den Bauch. Heb Kopf und Hände an und bring die Hände über dem Kopf zusammen. Führ die Arme seitlich nach unten bis zur Hüfte und bring die Hände dann wieder über dem Kopf zusammen.\nEinmal hin und zurück zählt als eine Wiederholung.\nHalte die Hände während der ganzen Bewegung über dem Boden.\nUm es schwerer zu machen, nimm in jede Hand ein Buch.';
 
   @override
-  String get chestBwPullDesc => '';
+  String get chestBwPullDesc =>
+      '• Greif die Stange von oben (Obergriff).\n• Halte die Beine gestreckt.\n• Halte die Schultern nach unten zum Oberkörper gedrückt.\n• Berühr oben die Stange mit der Brust und zieh die Schulterblätter hinten zusammen.\n• Senk dich kontrolliert wieder ab.';
 
   @override
-  String get waistBwPullDesc => '';
+  String get waistBwPullDesc =>
+      '• Greif die Stange von oben (Obergriff).\n• Beug die Beine, die Füße stehen flach auf dem Boden.\n• Die Stange sollte über deinem Oberbauch sein.\n• Halte die Schultern nach unten zum Oberkörper gedrückt.\n• Berühr oben die Stange mit der unteren Brust und zieh die Schulterblätter hinten zusammen.\n• Senk dich kontrolliert wieder ab.';
 
   @override
   String get negPullUpDesc =>
@@ -427,7 +429,8 @@ class AppLocalizationsDe extends AppLocalizations {
       '• Häng dich an die Stange, die Hände etwas breiter als schulterbreit, die Handflächen zeigen nach vorne.\n• Versuch, die Stange so zu greifen, dass deine Fingerknöchel nach oben zeigen – so hältst du sie auch mit den Handflächen, nicht nur mit den Fingern.\n• Halte die Beine zusammen.\n• Zieh die Schultern nach unten, während du nach oben gehst.\n• Zieh dich hoch, bis dein Kinn über der Stange ist.\n• Senk dich kontrolliert wieder ab.';
 
   @override
-  String get monkeyBarRowsDesc => '';
+  String get monkeyBarRowsDesc =>
+      '• Häng die Füße am Ende der Hangelleiter ein.\n• Greif zwei nebeneinanderliegende Sprossen.\n• Halte die Schultern nach unten zum Oberkörper gedrückt.\n• Berühr oben die Stange mit der Brust und zieh die Schulterblätter hinten zusammen.\n• Senk dich kontrolliert wieder ab.\n\nDu kannst die Übung auch an einem langen Barren machen.';
 
   @override
   String get squat1Desc =>

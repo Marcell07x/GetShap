@@ -404,10 +404,12 @@ class AppLocalizationsTr extends AppLocalizations {
       'Yüzüstü yere uzan. Başını ve ellerini kaldır, ellerini başının üstünde birleştir. Kollarını yanlardan kalçana kadar indir, sonra ellerini tekrar başının üstünde birleştir.\nTam bir gidiş-dönüş bir tekrar sayılır.\nHareket boyunca ellerini yerden yukarıda tut.\nDaha zor hâle getirmek için her eline bir kitap al.';
 
   @override
-  String get chestBwPullDesc => '';
+  String get chestBwPullDesc =>
+      '• Barı üstten kavrayarak tut.\n• Bacaklarını düz tut.\n• Omuzlarını aşağıda, gövdene doğru bastırılmış tut.\n• En üstte göğsünle bara dokun ve kürek kemiklerini arkada birbirine sıkıştır.\n• Kontrollü bir şekilde aşağı in.';
 
   @override
-  String get waistBwPullDesc => '';
+  String get waistBwPullDesc =>
+      '• Barı üstten kavrayarak tut.\n• Dizlerini bük, ayak tabanların yerde olsun.\n• Bar mide çukurunun üstünde olsun.\n• Omuzlarını aşağıda, gövdene doğru bastırılmış tut.\n• En üstte göğsünün alt kısmıyla bara dokun ve kürek kemiklerini arkada birbirine sıkıştır.\n• Kontrollü bir şekilde aşağı in.';
 
   @override
   String get negPullUpDesc =>
@@ -418,7 +420,8 @@ class AppLocalizationsTr extends AppLocalizations {
       '• Ellerin omuz genişliğinden biraz daha geniş, avuç içlerin öne bakacak şekilde bara asıl.\n• Barı parmak eklemlerin yukarı bakacak şekilde tutmaya çalış; böylece barı sadece parmaklarınla değil, avuç içlerinle de tutarsın.\n• Bacaklarını bitişik tut.\n• Yukarı çıkarken omuzlarını aşağı indir.\n• Çenen barın üstüne çıkana kadar kendini yukarı çek.\n• Kontrollü bir şekilde aşağı in.';
 
   @override
-  String get monkeyBarRowsDesc => '';
+  String get monkeyBarRowsDesc =>
+      '• Ayaklarını yatay merdivenin ucuna tak.\n• Yan yana iki çubuğu tut.\n• Omuzlarını aşağıda, gövdene doğru bastırılmış tut.\n• En üstte göğsünle bara dokun ve kürek kemiklerini arkada birbirine sıkıştır.\n• Kontrollü bir şekilde aşağı in.\n\nBunu uzun paralel barlarda da yapabilirsin.';
 
   @override
   String get squat1Desc =>

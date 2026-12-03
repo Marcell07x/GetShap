@@ -410,10 +410,12 @@ class AppLocalizationsEs extends AppLocalizations {
       'Acuéstate boca abajo en el suelo. Levanta la cabeza y las manos, y junta las manos por encima de la cabeza. Lleva los brazos por los lados hasta la cadera y luego vuelve a juntar las manos por encima de la cabeza.\nUna ida y vuelta completa cuenta como una repetición.\nMantén las manos sin tocar el suelo durante todo el movimiento.\nPara hacerlo más difícil, sostén un libro en cada mano.';
 
   @override
-  String get chestBwPullDesc => '';
+  String get chestBwPullDesc =>
+      '• Agarra la barra por encima (agarre prono).\n• Mantén las piernas rectas.\n• Mantén los hombros bajos, hacia el torso.\n• Arriba, toca la barra con el pecho y junta los omóplatos por detrás.\n• Baja de forma controlada.';
 
   @override
-  String get waistBwPullDesc => '';
+  String get waistBwPullDesc =>
+      '• Agarra la barra por encima (agarre prono).\n• Dobla las piernas y apoya los pies en el suelo.\n• La barra debe quedar por encima de la boca del estómago.\n• Mantén los hombros bajos, hacia el torso.\n• Arriba, toca la barra con la parte baja del pecho y junta los omóplatos por detrás.\n• Baja de forma controlada.';
 
   @override
   String get negPullUpDesc =>
@@ -424,7 +426,8 @@ class AppLocalizationsEs extends AppLocalizations {
       '• Cuélgate de la barra con las manos un poco más separadas que el ancho de los hombros y las palmas hacia adelante.\n• Intenta agarrar la barra con los nudillos hacia arriba, para sujetarla también con las palmas, no solo con los dedos.\n• Mantén las piernas juntas.\n• Baja los hombros mientras subes.\n• Elévate hasta que la barbilla quede por encima de la barra.\n• Baja de forma controlada.';
 
   @override
-  String get monkeyBarRowsDesc => '';
+  String get monkeyBarRowsDesc =>
+      '• Engancha los pies en el extremo de la escalera horizontal.\n• Agarra dos barrotes que estén uno al lado del otro.\n• Mantén los hombros bajos, hacia el torso.\n• Arriba, toca la barra con el pecho y junta los omóplatos por detrás.\n• Baja de forma controlada.\n\nTambién puedes hacerlo en unas paralelas largas.';
 
   @override
   String get squat1Desc =>

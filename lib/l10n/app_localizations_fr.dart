@@ -413,10 +413,12 @@ class AppLocalizationsFr extends AppLocalizations {
       'Allonge-toi sur le ventre. Lève la tête et les mains, et joins les mains au-dessus de ta tête. Ramène les bras sur les côtés jusqu\'aux hanches, puis joins à nouveau les mains au-dessus de ta tête.\nUn aller-retour complet compte pour une répétition.\nGarde les mains décollées du sol pendant tout le mouvement.\nPour rendre l\'exercice plus difficile, tiens un livre dans chaque main.';
 
   @override
-  String get chestBwPullDesc => '';
+  String get chestBwPullDesc =>
+      '• Saisis la barre par-dessus (prise en pronation).\n• Garde les jambes tendues.\n• Garde les épaules abaissées, vers le buste.\n• En haut, touche la barre avec la poitrine et resserre les omoplates dans ton dos.\n• Redescends de façon contrôlée.';
 
   @override
-  String get waistBwPullDesc => '';
+  String get waistBwPullDesc =>
+      '• Saisis la barre par-dessus (prise en pronation).\n• Plie les jambes, les pieds à plat au sol.\n• La barre doit se trouver au-dessus du creux de ton estomac.\n• Garde les épaules abaissées, vers le buste.\n• En haut, touche la barre avec le bas de ta poitrine et resserre les omoplates dans ton dos.\n• Redescends de façon contrôlée.';
 
   @override
   String get negPullUpDesc =>
@@ -427,7 +429,8 @@ class AppLocalizationsFr extends AppLocalizations {
       '• Suspends-toi à la barre, les mains un peu plus écartées que la largeur des épaules, les paumes vers l\'avant.\n• Essaie de tenir la barre avec les jointures vers le haut, pour la tenir aussi avec les paumes, pas seulement avec les doigts.\n• Garde les jambes serrées.\n• Abaisse les épaules pendant que tu montes.\n• Hisse-toi jusqu\'à ce que ton menton passe au-dessus de la barre.\n• Redescends de façon contrôlée.';
 
   @override
-  String get monkeyBarRowsDesc => '';
+  String get monkeyBarRowsDesc =>
+      '• Accroche tes pieds au bout de l\'échelle horizontale.\n• Tiens deux barreaux côte à côte.\n• Garde les épaules abaissées, vers le buste.\n• En haut, touche la barre avec la poitrine et resserre les omoplates dans ton dos.\n• Redescends de façon contrôlée.\n\nTu peux aussi le faire sur de longues barres parallèles.';
 
   @override
   String get squat1Desc =>

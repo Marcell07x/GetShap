@@ -411,10 +411,12 @@ class AppLocalizationsIt extends AppLocalizations {
       'Sdraiati a pancia in giù sul pavimento. Solleva la testa e le mani, unendo le mani sopra la testa. Porta le braccia di lato, verso il basso, fino ai fianchi, poi unisci di nuovo le mani sopra la testa.\nUn giro completo, andata e ritorno, conta come una ripetizione.\nTieni le mani sollevate da terra per tutto il movimento.\nPer renderlo più impegnativo, tieni un libro in ogni mano.';
 
   @override
-  String get chestBwPullDesc => '';
+  String get chestBwPullDesc =>
+      '• Afferra la sbarra dall\'alto (presa prona).\n• Tieni le gambe tese.\n• Tieni le spalle abbassate, verso il busto.\n• In alto, tocca la sbarra con il petto e stringi le scapole dietro la schiena.\n• Scendi in modo controllato.';
 
   @override
-  String get waistBwPullDesc => '';
+  String get waistBwPullDesc =>
+      '• Afferra la sbarra dall\'alto (presa prona).\n• Piega le gambe e tieni i piedi a terra.\n• La sbarra deve trovarsi sopra la bocca dello stomaco.\n• Tieni le spalle abbassate, verso il busto.\n• In alto, tocca la sbarra con la parte bassa del petto e stringi le scapole dietro la schiena.\n• Scendi in modo controllato.';
 
   @override
   String get negPullUpDesc =>
@@ -425,7 +427,8 @@ class AppLocalizationsIt extends AppLocalizations {
       '• Appenditi alla sbarra con le mani un po\' più larghe delle spalle, i palmi rivolti in avanti.\n• Cerca di afferrare la sbarra con le nocche rivolte verso l\'alto, così da tenerla anche con i palmi, non solo con le dita.\n• Tieni le gambe unite.\n• Abbassa le spalle mentre sali.\n• Tirati su finché il mento non supera la sbarra.\n• Scendi in modo controllato.';
 
   @override
-  String get monkeyBarRowsDesc => '';
+  String get monkeyBarRowsDesc =>
+      '• Aggancia i piedi all\'estremità della scala orizzontale.\n• Afferra due pioli uno accanto all\'altro.\n• Tieni le spalle abbassate, verso il busto.\n• In alto, tocca la sbarra con il petto e stringi le scapole dietro la schiena.\n• Scendi in modo controllato.\n\nPuoi farlo anche su parallele lunghe.';
 
   @override
   String get squat1Desc =>
