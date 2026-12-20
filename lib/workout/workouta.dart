@@ -2,6 +2,7 @@ import 'package:getshap/workout/exercises.dart';
 import 'package:getshap/core/level.dart';
 import "package:shared_preferences/shared_preferences.dart";
 import 'package:getshap/workout/legswitch.dart';
+import 'package:getshap/workout/pullprogression.dart';
 
 class WorkoutA {
     late int _levelE;
@@ -32,12 +33,11 @@ class WorkoutA {
         _legse = prefs.getInt('legse')!;
 
         _pushex = exercises.push[_pushe]!;
-        //from 90 the push steps up one variation instead of the reps climbing
-        //past 15, one slot at a time
         _pushexp = exercises.push[_pushe + 1]!;
-        _pullex = exercises.pull[_pulle]!;
-        //the three leg families sit next to each other in the legs map, so the
-        //switch state is itself the offset from the level base index
+
+        final bool harderPullEx = await PullProgression.steppedUp(_levelE);
+        _pullex = exercises.pull[harderPullEx ? _pulle + 1 : _pulle]!;
+
         _legsex = exercises.legs[_legse + legSwitch.switchState - 1]!;
 
         if (_levelE < 30) {

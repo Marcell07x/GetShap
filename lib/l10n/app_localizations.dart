@@ -994,6 +994,12 @@ abstract class AppLocalizations {
   /// **'Running In Place'**
   String get runInPlace;
 
+  /// No description provided for @trunkRaise.
+  ///
+  /// In en, this message translates to:
+  /// **'Back Extensions'**
+  String get trunkRaise;
+
   /// No description provided for @warmupDesc.
   ///
   /// In en, this message translates to:

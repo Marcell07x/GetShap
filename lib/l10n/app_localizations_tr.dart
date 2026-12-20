@@ -497,6 +497,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get runInPlace => 'Yerinde koşu';
 
   @override
+  String get trunkRaise => 'Yüzüstü sırt ekstansiyonu';
+
+  @override
   String get warmupDesc =>
       'Egzersizi kontrollü bir şekilde yap. Doğru formda yapmaya dikkat et.';
 

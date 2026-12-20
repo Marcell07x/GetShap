@@ -224,6 +224,8 @@ class Exercises {
         },
     };
 
+    static const int trunkRaise = 3;
+
     Map<int, Map<String, String>> warmUpExer = {
         1: {
             'videoPath': 'bagPull.mp4',
@@ -232,6 +234,10 @@ class Exercises {
         2: {
             'videoPath': 'runInPlace.mp4',
             'nameKey': 'runInPlace',
+        },
+        trunkRaise: {
+            'videoPath': 'test1.mp4',
+            'nameKey': 'trunkRaise',
         },
     };
 }

@@ -512,6 +512,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get runInPlace => 'Бег на месте';
 
   @override
+  String get trunkRaise => 'Гиперэкстензия на полу';
+
+  @override
   String get warmupDesc =>
       'Выполняй упражнение подконтрольно. Следи за правильной техникой.';
 

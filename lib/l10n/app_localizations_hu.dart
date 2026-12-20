@@ -497,6 +497,9 @@ class AppLocalizationsHu extends AppLocalizations {
   String get runInPlace => 'Helyben Futás';
 
   @override
+  String get trunkRaise => 'Törzsemelés';
+
+  @override
   String get warmupDesc =>
       'Végezd a gyakorlatot kontrolláltan. Figyelj, hogy helyes technikával csináld.';
 

@@ -15,7 +15,6 @@ class Warmup {
     List<Map<String, String>> warmupParts = [];
 
     late int _pushe;
-    late int _pulle;
     late int _legse;
 
     late Map<String, String> _pushex;
@@ -32,7 +31,6 @@ class Warmup {
         final prefs = await SharedPreferences.getInstance();
 
         _pushe = prefs.getInt('pushe')!;
-        _pulle = prefs.getInt('pulle')!;
         _legse = prefs.getInt('legse')!;
 
         // The workout runs on push[pushe + 1] from level 90 on, and the warm-up
@@ -49,10 +47,10 @@ class Warmup {
             _legsex = exercises.legs[_switch]!;
         }
 
-        // Warm up one variation below the working pull: from 350 that is the bag
-        // row itself, below it the lighter version.
+        // From 350 the pull slot of the warm-up is trunk raises, below it the
+        // lighter bag row.
         _lightpullex = await PullProgression.steppedUp(_levelE)
-            ? exercises.pull[_pulle]!
+            ? exercises.warmUpExer[Exercises.trunkRaise]!
             : exercises.warmUpExer[1]!;
         _runinplace = exercises.warmUpExer[2]!;
 

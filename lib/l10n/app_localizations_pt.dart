@@ -505,6 +505,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get runInPlace => 'Corrida estacionária';
 
   @override
+  String get trunkRaise => 'Extensão lombar no chão';
+
+  @override
   String get warmupDesc =>
       'Faça o exercício de forma controlada. Preste atenção na execução correta.';
 

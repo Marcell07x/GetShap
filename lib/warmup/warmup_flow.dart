@@ -58,6 +58,7 @@ class _WarmupFlowState extends State<WarmupFlow> {
             case 'core2': return loc.core2;
             case 'lightBagPull': return loc.lightBagPull;
             case 'runInPlace': return loc.runInPlace;
+            case 'trunkRaise': return loc.trunkRaise;
             case 'wallPushDesc': return loc.wallPushDesc;
             case 'tablePushDesc': return loc.tablePushDesc;
             case 'diamondTablePushDesc': return loc.diamondTablePushDesc;
