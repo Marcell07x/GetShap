@@ -82,31 +82,31 @@ class Exercises {
             'reps': ''
         },
         3: {
-            'videoPath': 'test1.mp4',
+            'videoPath': 'chestBwPull.mp4',
             'nameKey': 'chestBwPull',
             'descriptionKey': 'chestBwPullDesc',
             'reps': ''
         },
         4: {
-            'videoPath': 'test1.mp4',
+            'videoPath': 'waistBwPull.mp4',
             'nameKey': 'waistBwPull',
             'descriptionKey': 'waistBwPullDesc',
             'reps': ''
         },
         5: {
-            'videoPath': 'test1.mp4',
+            'videoPath': 'negPullUp.mp4',
             'nameKey': 'negPullUp',
             'descriptionKey': 'negPullUpDesc',
             'reps': ''
         },
         6: {
-            'videoPath': 'pullup.mp4',
+            'videoPath': 'pullUp.mp4',
             'nameKey': 'pullUp',
             'descriptionKey': 'pullUpDesc',
             'reps': ''
         },
         7: {
-            'videoPath': 'test1.mp4',
+            'videoPath': 'monkeyBarRows.mp4',
             'nameKey': 'monkeyBarRows',
             'descriptionKey': 'monkeyBarRowsDesc',
             'reps': ''
@@ -236,7 +236,7 @@ class Exercises {
             'nameKey': 'runInPlace',
         },
         trunkRaise: {
-            'videoPath': 'test1.mp4',
+            'videoPath': 'trunkRaise.mp4',
             'nameKey': 'trunkRaise',
         },
     };
