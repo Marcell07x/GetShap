@@ -10,9 +10,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 /// migrate and only the stamp is written, which is correct — that install is
 /// already on the current schema.
 class PrefsMigration {
-    static const int _currentVersion = 2;
+    static const int _currentVersion = 3;
 
-    /// Must run before anything reads `legse`, `switch` or `pushe`.
+    /// Must run before anything reads `legse`, `switch`, `pushe` or `incspeed`.
     static Future<void> run() async {
         final prefs = await SharedPreferences.getInstance();
         final int version = prefs.getInt('prefsVersion') ?? 0;
@@ -20,6 +20,7 @@ class PrefsMigration {
 
         if (version < 1) await _toV1(prefs);
         if (version < 2) await _toV2(prefs);
+        if (version < 3) await _toV3(prefs);
 
         await prefs.setInt('prefsVersion', _currentVersion);
     }
@@ -62,6 +63,15 @@ class PrefsMigration {
         if (pushe != null) {
             const Map<int, int> remap = {1: 1, 2: 2, 3: 4, 4: 5};
             await prefs.setInt('pushe', remap[pushe] ?? 2);
+        }
+    }
+
+    /// v3: the workout feedback could store an `incspeed` of 0, with which the
+    /// level no longer grows after a workout.
+    static Future<void> _toV3(SharedPreferences prefs) async {
+        final int? incspeed = prefs.getInt('incspeed');
+        if (incspeed != null && incspeed < 1) {
+            await prefs.setInt('incspeed', 1);
         }
     }
 }

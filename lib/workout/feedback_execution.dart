@@ -36,7 +36,7 @@ class FeedbackExecution {
             inc -= 3; 
         }
 
-        if (inc < 0) {
+        if (inc < 1) {
             inc = 1;
         }
 
